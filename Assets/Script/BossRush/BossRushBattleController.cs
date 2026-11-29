@@ -8,15 +8,10 @@ public sealed class BossRushBattleController : MonoBehaviour
     [Serializable]
     internal sealed class ClassOption
     {
+        // 固有スキルの候補は職業データ（PlayerData.classSkills）に設定する
         [SerializeField] private PlayerData player;
 
-        [SerializeField]
-        private SkillData[] skills =
-            Array.Empty<SkillData>();
-
         public PlayerData Player => player;
-
-        public IReadOnlyList<SkillData> Skills => skills;
     }
 
 
@@ -102,11 +97,13 @@ public sealed class BossRushBattleController : MonoBehaviour
     {
         foreach (ClassOption option in classOptions)
         {
+            // 登録されていない職業データの候補は返さない
             if (option != null &&
                 option.Player != null &&
                 option.Player == player)
             {
-                return option.Skills;
+                return (IReadOnlyList<SkillData>)player.classSkills ??
+                    Array.Empty<SkillData>();
             }
         }
 
@@ -118,13 +115,8 @@ public sealed class BossRushBattleController : MonoBehaviour
         IReadOnlyList<SkillData> freeSkills,
         out string error)
     {
-        if (run.IsInBattle)
-        {
-            error = "戦闘中は職業と編成を変更できません。";
-
-            return false;
-        }
-
+        // 戦闘中かどうかは、下の ValidateLoadout で確認する。
+        // 戦闘中は対戦相手（pendingEnemy）が空なので、先にこちらで止まる
         if (pendingEnemy == null)
         {
             error = "準備画面から戦闘を開始してください。";

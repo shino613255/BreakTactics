@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d36da0d7caa2ec4ebf0fe0a29640db7, type: 3}
+  m_Name: 07_Fighter
+  m_EditorClassIdentifier: 
+  enemyName: "\u683C\u95D8\u5BB6"
+  prefab: {fileID: 727954652393956613, guid: 364d3ddcce953fd4cb55198086f4d428, type: 3}
+  maxHp: 2625
+  maxMp: 275
+  at: 29
+  mag: 0
+  def: 8
+  mdef: 8
+  evasionRate: 0
+  damageEffect: {fileID: 0}
+  skillList:
+  - {fileID: 11400000, guid: d9b88481ba491fc4cadc64da1376ce80, type: 2}
+  - {fileID: 11400000, guid: 898d87e7b857f4344b8799b8d4544213, type: 2}
+  - {fileID: 11400000, guid: f547bdd59dd8a394ba01ebed5bfab16e, type: 2}
+  AnnouncementSkillName: {fileID: 11400000, guid: f547bdd59dd8a394ba01ebed5bfab16e, type: 2}
+  partDamageMultipliers: []
+  enemyType: 0
+  role: 4
+  Battlebgm: {fileID: 8300000, guid: 90e16cabde7c911448f00edfc072bc33, type: 3}

@@ -307,7 +307,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7269\u7406P110/\u672C\u4F530.9\u500D\u30FB\u90E8\u4F4D1.6\u500D"
+  m_text: "\u90E8\u4F4D\u3092\u7815\u304F\u3053\u3068\u306B\u9577\u3051\u305F\u4E00\u6483\u3002\n\u672C\u4F53\u3078\u306E\u50B7\u306F\u6D45\u3044\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -443,7 +443,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u5805\u5B88"
+  m_text: "\u727D\u5236\u6253\u3061"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -1237,7 +1237,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6700\u5927HP\u306E12%\u56DE\u5FA9\uFF08\u4E0A\u9650\u3042\u308A\uFF09\nHP\u6E80\u30BF\u30F3\u3067\u306F\u4F7F\u7528\u3067\u304D\u306A\u3044"
+  m_text: "\u50B7\u3092\u624B\u5F53\u3066\u3057\u3001HP\u3092\u5C11\u3057\u56DE\u5FA9\u3002\nHP\u304C\u6E80\u30BF\u30F3\u306E\u6642\u306F\u4F7F\u3048\u306A\u3044\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -2126,7 +2126,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6B21\u6483\u306E\u547D\u4E2D+15pt/\u90E8\u4F4D1.25\u500D\n\u30DF\u30B9\u6D88\u8CBB\u30FB\u6B21\u306E\u81EA\u30BF\u30FC\u30F3\u7D42\u4E86\u307E\u3067"
+  m_text: "\u6B21\u306E\u4E00\u6483\u3092\u72D9\u3044\u6F84\u307E\u3059\u3002\n\u5F53\u305F\u308A\u3084\u3059\u304F\u3001\u90E8\u4F4D\u306B\u6DF1\u304F\u5165\u308B\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -2254,7 +2254,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u3010\u64CD\u4F5C\u65B9\u6CD5\u3011\n\u5DE6\u30AF\u30EA\u30C3\u30AF\uFF1A\u6575\u306E\u90E8\u4F4D\u3092\u653B\u6483\n\u30B9\u30AD\u30EB\u30DC\u30BF\u30F3\uFF1A\u30B9\u30AD\u30EB\u3092\u9078\u629E\nV\u30AD\u30FC\uFF1A\u653B\u6483\u53EF\u80FD\u306A\u90E8\u4F4D\u7BC4\u56F2\u3092\u8868\u793A\n\u3010\u6226\u95D8\u30EB\u30FC\u30EB\u3011\n\u30B9\u30AD\u30EB\u306FMP\u3092\u6D88\u8CBB\u3057\u307E\u3059\u3002\n\u90E8\u4F4D\u3092\u7834\u58CA\u3059\u308B\u3068\u6575\u306B\u4EE5\u4E0B\u306E\u5F31\u4F53\u5316\u52B9\u679C\u3092\n\u4ED8\u4E0E\u3067\u304D\u307E\u3059\u3002\n\u982D\uFF1A\u9632\u5FA1\u529B\u30C0\u30A6\u30F3\n\u8155\uFF1A\u547D\u4E2D\u7387\u4F4E\u4E0B\n\u8DB3\uFF1A2\u56DE\u884C\u52D5\n\u8179\uFF1A\u7834\u58CA\u4E0D\u53EF"
+  m_text: "\u3010\u30B2\u30FC\u30E0\u306E\u6D41\u308C\u3011\n\u8077\u696D\u3092\u9078\u3073\u3001\u56FA\u6709\u30B9\u30AD\u30EB2\u3064\u3068\n\u5171\u901A\u30B9\u30AD\u30EB3\u3064\u3092\u7DE8\u6210\u3057\u3066\u6226\u3046\u3002\n3\u4F53\u306E\u6575\u306B\u9023\u52DD\u3059\u308C\u3070\u30AF\u30EA\u30A2\u3002\nHP\u3068MP\u306F\u6BCE\u6226\u3001\u5168\u56DE\u5FA9\u3059\u308B\u3002\n\u8077\u696D\u306E\u5909\u66F4\u306F1\u56DE\u307E\u3067\u3002\n\u3010\u64CD\u4F5C\u65B9\u6CD5\u3011\n\u5DE6\u30AF\u30EA\u30C3\u30AF\uFF1A\u6575\u306E\u90E8\u4F4D\u3092\u653B\u6483\n\u30B9\u30AD\u30EB\uFF1A\u30B9\u30AD\u30EB\u3092\u9078\u3093\u3067\u4F7F\u3046\nV\u30AD\u30FC\uFF1A\u90E8\u4F4D\u306E\u5224\u5B9A\u7BC4\u56F2\u3092\u8868\u793A\n\u3010\u90E8\u4F4D\u7834\u58CA\u3011\n\u9854\uFF1A\u6575\u306E\u9632\u5FA1\u30FB\u9B54\u6CD5\u9632\u5FA1\u30C0\u30A6\u30F3\n\u624B\uFF1A\u6575\u306E\u547D\u4E2D\u7387\u30C0\u30A6\u30F3\n\u3000\u3000\u4E88\u544A\u3055\u308C\u305F\u6280\u3092\u4E2D\u65AD\u3067\u304D\u308B\n\u811A\uFF1A\u6BCE\u30BF\u30FC\u30F32\u56DE\u884C\u52D5\u3067\u304D\u308B\n\u8179\uFF1A\u653B\u6483\u3067\u304D\u308B\u304C\u7834\u58CA\u306F\u3067\u304D\u306A\u3044\n\u3010\u30D2\u30F3\u30C8\u3011\nMP\u3068\u30AF\u30FC\u30EB\u30C0\u30A6\u30F3\u3092\u898B\u3066\n\u30B9\u30AD\u30EB\u3092\u4F7F\u3046\u9806\u756A\u3092\u8003\u3048\u3088\u3046\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: afc266a1afb410f4cb4fd815272d8f55, type: 2}
   m_sharedMaterial: {fileID: 5933572624431810981, guid: afc266a1afb410f4cb4fd815272d8f55, type: 2}
@@ -2524,8 +2524,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 054a5f14ac794b545b397726c53010dc, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2555,7 +2555,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 30
   m_fontSizeMax: 30
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -3238,7 +3238,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MP 4   CD 2
+  m_text: "MP 4   CD 2"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -4810,7 +4810,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MP 3   CD 1
+  m_text: "MP 0   CD 2"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -4982,7 +4982,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6BD2\u3092\u89E3\u9664\uFF08HP\u56DE\u5FA9\u306A\u3057\uFF09\n\u6BD2\u3067\u306A\u3044\u6642\u306F\u4F7F\u7528\u3067\u304D\u306A\u3044"
+  m_text: "\u4F53\u3092\u8755\u3080\u6BD2\u3092\u6D88\u3057\u53BB\u308B\u3002\n\u6BD2\u306E\u6642\u3060\u3051\u4F7F\u3048\u308B\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -5112,8 +5112,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 054a5f14ac794b545b397726c53010dc, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5143,7 +5143,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 30
   m_fontSizeMax: 30
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -5254,7 +5254,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MP 0   CD 1
+  m_text: "MP 3   CD 1"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -5702,7 +5702,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7269\u7406P80\u3002\u672C\u4F530.7\u500D\u3001\u90E8\u4F4D1.3\u500D\u3002"
+  m_text: "\u9B54\u529B\u3092\u7DF4\u308A\u76F4\u3057\u3001\nMP\u3092\u5927\u304D\u304F\u56DE\u5FA9\u3059\u308B\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -6034,7 +6034,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 110
@@ -6516,7 +6516,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6657,7 +6657,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7269\u7406P95\u3002\u547D\u4E2D\u306B\u304B\u304B\u308F\u3089\u305A\u6B21\u306E\u6575\u884C\u52D5\u7D42\u4E86\u307E\u3067\u76F4\u63A5\u30C0\u30E1\u30FC\u30B825%\u8EFD\u6E1B\u3002\u30AC\u30FC\u30C9\u306F\u5F37\u3044\u65B9\u306E\u307F\u3002"
+  m_text: "\u65AC\u308A\u3064\u3051\u306A\u304C\u3089\u8EAB\u3092\u5B88\u308B\u3002\n\u6B21\u306E\u6575\u306E\u653B\u6483\u3092\u548C\u3089\u3052\u308B\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -6916,7 +6916,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u727D\u5236\u6253\u3061"
+  m_text: "\u30DE\u30CA\u30C1\u30E3\u30FC\u30B8"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -7053,7 +7053,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4286104051
   m_fontColor: {r: 0.9529412, g: 0.75686276, b: 0.47058824, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7066,7 +7066,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -7311,7 +7311,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MP 8   CD 3
+  m_text: "MP 8   CD 3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -7415,26 +7415,14 @@ MonoBehaviour:
   preparationUI: {fileID: 496147932}
   classOptions:
   - player: {fileID: 11400000, guid: 834ac52781fc3fa469a5bf3eefc9b64a, type: 2}
-    skills:
-    - {fileID: 11400000, guid: b506305891224ad4ebe6298daa7bc8bb, type: 2}
-    - {fileID: 11400000, guid: 0df49305cb0c5b448bd443575743e11d, type: 2}
-    - {fileID: 11400000, guid: d473fdfb0566f394588e397c86cca8ea, type: 2}
   - player: {fileID: 11400000, guid: 693a8be2be25c9448b66024f2d48f6fb, type: 2}
-    skills:
-    - {fileID: 11400000, guid: 8d0856819fd7c5249924838812164b4a, type: 2}
-    - {fileID: 11400000, guid: 1b5a2eccade45c44e989109aa27a4f65, type: 2}
-    - {fileID: 11400000, guid: 9825de9fd10a5fa40a11682a0eb0a170, type: 2}
   - player: {fileID: 11400000, guid: c9579a6dbff4b104db913bfac8ec2e52, type: 2}
-    skills:
-    - {fileID: 11400000, guid: d592125e9a960464ba410a67bd5107bc, type: 2}
-    - {fileID: 11400000, guid: eec26975bb00a684a86c1d53c5cc1ef3, type: 2}
-    - {fileID: 11400000, guid: d36a30a7e49387f45907083df82e562b, type: 2}
   commonSkills:
-  - {fileID: 11400000, guid: 712e86cda4174cf459853b6602cee9a4, type: 2}
+  - {fileID: 11400000, guid: 759f2914e7650d04a9ceb49c12d68d06, type: 2}
   - {fileID: 11400000, guid: 6b5c9a03e0ae1554f81ac68e50620980, type: 2}
   - {fileID: 11400000, guid: 47dc85445447e504d8a796663198dfd1, type: 2}
   - {fileID: 11400000, guid: a9361b48434d2ef4b9083b3c4f03b642, type: 2}
-  - {fileID: 11400000, guid: 759f2914e7650d04a9ceb49c12d68d06, type: 2}
+  - {fileID: 11400000, guid: 061eb43f776671743ab674505ed98000, type: 2}
 --- !u!4 &697237531
 Transform:
   m_ObjectHideFlags: 0
@@ -7515,7 +7503,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MP 10   CD 2
+  m_text: "MP 10   CD 2"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -7651,7 +7639,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: HP 1000   MP 100
+  m_text: "HP 1000   MP 200"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -9043,7 +9031,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3367841432249872769, guid: 8df646c252fca0e48997837cab6f51b3, type: 3}
       propertyPath: m_Volume
-      value: 0
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 3367841432249872769, guid: 8df646c252fca0e48997837cab6f51b3, type: 3}
       propertyPath: m_Resource
@@ -9228,7 +9216,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9493,7 +9481,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294047223
   m_fontColor: {r: 0.96862745, g: 0.9607843, b: 0.94509804, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -9506,7 +9494,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -9623,7 +9611,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10159,7 +10147,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: HP 1500   MP 60
+  m_text: "HP 1500   MP 120"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -10422,7 +10410,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11414,7 +11402,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7269\u7406P150/\u90E8\u4F4D1.2\u500D\n\u6226\u6280\u6570\u3067\u76F4\u63A5\u30C0\u30E1\u30FC\u30B81\uFF5E1.3\u500D"
+  m_text: "\u5F97\u305F\u6226\u6280\u306E\u6570\u3060\u3051\n\u92ED\u3055\u3092\u5897\u3059\u4E00\u592A\u5200\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -12424,7 +12412,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4279701517
   m_fontColor: {r: 0.050980393, g: 0.0627451, b: 0.09019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -12437,7 +12425,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -13470,7 +13458,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MP 6   CD 4
+  m_text: "MP 6   CD 4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -13950,8 +13938,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 054a5f14ac794b545b397726c53010dc, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -13981,7 +13969,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 30
   m_fontSizeMax: 30
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -14654,7 +14642,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -14790,7 +14778,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15114,7 +15102,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -16011,7 +15999,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6B21\u306E\u6575\u884C\u52D5\u7D42\u4E86\u307E\u3067\u76F4\u63A5\u30C0\u30E1\u30FC\u30B8\u534A\u6E1B\n\u6BD2\u30FB\u53CD\u5C04\u30FB\u81EA\u50B7\u306F\u8EFD\u6E1B\u3057\u306A\u3044"
+  m_text: "\u8EFD\u304F\u7D20\u65E9\u3044\u6253\u6483\u3067\u3001\n\u90E8\u4F4D\u3092\u5C11\u3057\u305A\u3064\u524A\u308B\u3002"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -16728,7 +16716,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: HP 800   MP 150
+  m_text: "HP 800   MP 300"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -16943,7 +16931,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MP 14   CD 3
+  m_text: "MP 14   CD 3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -17395,7 +17383,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MP 8   CD 1
+  m_text: "MP 8   CD 1"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -17526,7 +17514,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -17933,8 +17921,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9efd525459755e44e9e663bb278da942, type: 2}
-  m_sharedMaterial: {fileID: 7263124846876874816, guid: 6a15d5996a422b34d9766b5c26b8eff2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 054a5f14ac794b545b397726c53010dc, type: 2}
+  m_sharedMaterial: {fileID: -673921727348613241, guid: 9efd525459755e44e9e663bb278da942, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -17964,7 +17952,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 30
   m_fontSizeMax: 30
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535

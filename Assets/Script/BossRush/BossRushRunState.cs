@@ -64,7 +64,8 @@ internal sealed class BossRushRunState
         {
             SkillData classSkill = classSkills[i];
 
-            if (!SkillUseRules.IsClassSkill(classSkill, player.role) || 
+            // 固有スキルかどうかは、職業データの Class Skills に登録されているかだけで判定する
+            if (classSkill == null ||
                 !IsSkillRegistered(classSkill, classCandidates))
             {
                 error = "固有枠には、選んだ職業に登録されているスキルを指定してください。";
@@ -84,7 +85,8 @@ internal sealed class BossRushRunState
         {
             SkillData commonSkill = commonSkills[i];
 
-            if (!SkillUseRules.IsCommonSkill(commonSkill) ||
+            // 共通スキルかどうかは、シーンの Common Skills に登録されているかだけで判定する
+            if (commonSkill == null ||
                 !IsSkillRegistered(commonSkill, commonCandidates))
             {
                 error = "自由枠には、登録されている共通スキルを指定してください。";

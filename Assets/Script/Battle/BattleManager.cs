@@ -233,13 +233,8 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
+        // クールダウン中かどうかは、上の CanUse で確認済み
         playerInputBlockedThroughFrame = Time.frameCount;
-        SkillCooldowns cooldowns = player.GetComponent<SkillCooldowns>();
-        if (cooldowns != null && !cooldowns.IsReady(selectedSkill))
-        {
-            ShowPlayerChoiceMessage($"{selectedSkill.skillName}はクールダウン中！");
-            return;
-        }
 
         if (selectedSkill.targetType == TargetType.Self)
         {
@@ -603,6 +598,11 @@ public class BattleManager : MonoBehaviour
         }
 
         message += $"\nダメージ：本体{result.mainDamage}／部位{result.partDamage}";
+        // 破壊できる部位は、攻撃後の残りHPと最大HPも表示する
+        if (part.canBreak)
+        {
+            message += $"\n部位HP：{part.CurrentPartHp}／{part.maxPartHp}";
+        }
         return message;
     }
 

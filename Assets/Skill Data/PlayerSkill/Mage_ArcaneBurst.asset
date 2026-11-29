@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 6
   skillName: "\u30A2\u30FC\u30B1\u30A4\u30F3\u30D0\u30FC\u30B9\u30C8"
-  description: "\u9B54\u6CD5P360/\u672C\u4F531.2\u500D\u30FB\u90E8\u4F4D1\u500D\nMP\u3092\u591A\u304F\u4F7F\u3046\u672C\u4F53\u6483\u7834\u7528"
+  description: "\u81A8\u5927\u306A\u9B54\u529B\u3092\u6CE8\u304E\u8FBC\u307F\u3001\n\u672C\u4F53\u3092\u6483\u3061\u629C\u304F\u5927\u9B54\u6CD5\u3002"
   mpCost: 45
   cooldown: 3
   skillType: 1
@@ -30,7 +30,8 @@ MonoBehaviour:
   canTargetPart: 1
   mainDamageRate: 1.2
   partDamageRate: 1
-  statusEffect: {fileID: 0}
+  statusEffect: {fileID: 11400000, guid: 440da4452168a284d891e5988c1740c1, type: 2}
   buff: {fileID: 0}
   debuff: {fileID: 0}
-  applyChance: 0
+  applyChance: 0.1
+  se: {fileID: 0}

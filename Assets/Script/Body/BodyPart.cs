@@ -30,6 +30,9 @@ public class BodyPart : MonoBehaviour
 
     public bool IsBroken => canBreak && partHp <= 0;
 
+    // 戦闘メッセージで残りの部位HPを表示するため、読み取りだけ公開する
+    public int CurrentPartHp => partHp;
+
     private void Awake()
     {
         partHp = maxPartHp;
@@ -238,7 +241,7 @@ public class BodyPart : MonoBehaviour
         if (!canBreak)
         {
             if (partHp <= 0) partHp = 1;
-            Debug.Log($"[BodyPart] {GetPartNameJP()} の部位HP: {before} → {partHp}");
+            Debug.Log($"[BodyPart] {GetPartNameJP()} の部位HP: {before} → {partHp} / {maxPartHp}");
             return before - partHp;
         }
 
@@ -248,7 +251,7 @@ public class BodyPart : MonoBehaviour
             OnBroken();
         }
 
-        Debug.Log($"[BodyPart] {GetPartNameJP()} の部位HP: {before} → {partHp}");
+        Debug.Log($"[BodyPart] {GetPartNameJP()} の部位HP: {before} → {partHp} / {maxPartHp}");
         return before - partHp;
     }
 

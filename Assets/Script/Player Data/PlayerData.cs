@@ -26,8 +26,9 @@ public class PlayerData : ScriptableObject
     [TextArea]
     public string uniquePassiveDescription;
 
-    [Header("初期スキル所持（ID管理）")]
-    public List<SkillData> startSkills = new();
+    [Header("固有スキル")]
+    [Tooltip("準備画面で表示する、この職業の固有スキルの候補。この中から2つを選んで戦闘に持ち込む。")]
+    public List<SkillData> classSkills = new();
 }
 
 public enum PlayerRole

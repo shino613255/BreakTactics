@@ -15,19 +15,17 @@ MonoBehaviour:
   id: 0
   skillName: "\u30D2\u30FC\u30EB"
   description: "\u81EA\u5206\u306EHP\u309280+MAG\xD70.5\u56DE\u5FA9\n\u6700\u5927HP\u3092\u8D85\u3048\u306A\u3044"
-  icon: {fileID: 0}
-  mpCost: 10
+  mpCost: 20
   cooldown: 0
   skillType: 2
   effectPrefab: {fileID: 8771972552311404799, guid: bbf9e36a48d6c5648a13889afab076fd, type: 3}
   effectDuration: 1
   effectOffset: {x: 0, y: 0}
-  power: 80
-  multiplier: 0.5
+  power: 90
+  multiplier: 1
   accuracy: 1
   canCrit: 1
   critBonus: 0
-  element: 0
   targetType: 2
   canTargetPart: 1
   mainDamageRate: 1
@@ -36,3 +34,4 @@ MonoBehaviour:
   buff: {fileID: 0}
   debuff: {fileID: 0}
   applyChance: 0
+  se: {fileID: 0}

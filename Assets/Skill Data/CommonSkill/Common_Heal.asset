@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd17adfced4963a4dab41014bc074f56, type: 3}
+  m_Name: Common_Heal
+  m_EditorClassIdentifier: 
+  id: 27
+  skillName: "\u30D2\u30FC\u30EB"
+  description: "\u7652\u3084\u3057\u306E\u529B\u3067\u3001\n\u81EA\u5206\u306E\u50B7\u3092\u3075\u3055\u3050\u3002"
+  mpCost: 20
+  cooldown: 0
+  skillType: 2
+  effectPrefab: {fileID: 8771972552311404799, guid: bbf9e36a48d6c5648a13889afab076fd, type: 3}
+  effectDuration: 1
+  effectOffset: {x: 0, y: 0}
+  power: 90
+  multiplier: 1
+  accuracy: 1
+  canCrit: 1
+  critBonus: 0
+  targetType: 2
+  canTargetPart: 1
+  mainDamageRate: 1
+  partDamageRate: 1
+  statusEffect: {fileID: 0}
+  buff: {fileID: 0}
+  debuff: {fileID: 0}
+  applyChance: 0
+  se: {fileID: 0}

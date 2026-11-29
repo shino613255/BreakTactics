@@ -5,8 +5,6 @@ public static class ExpansionEnemyAction
 {
     private const int HandsRequiredToSealChargedAxe = 2;
     private const float RenewalHpThreshold = 0.6f;
-    // 候補選択時にも実際の支払いと同じHPコストで生存を判定するため、SkillUseRulesと値をそろえる
-    private const float BloodFuryHpCostRate = 0.08f;
 
     public static bool UsesCharge(EnemyManager enemy) => enemy != null && enemy.data != null &&
         (enemy.data.role == EnemyRole.Caster || enemy.data.role == EnemyRole.Brute);
@@ -22,7 +20,8 @@ public static class ExpansionEnemyAction
         bool face = false;
         foreach (BodyPart part in enemy.GetComponentsInChildren<BodyPart>(true))
         {
-            if (!part.canBreak || !part.IsBroken)
+            // IsBroken は、破壊できない部位では常に false になる
+            if (!part.IsBroken)
             {
                 continue;
             }
@@ -65,12 +64,17 @@ public static class ExpansionEnemyAction
                     ?? Find(SkillId.Auditor_ChargedLance)
                     ?? Find(SkillId.Auditor_ArcaneBolt);
             case EnemyRole.Brute:
+            {
+                // HP消費量は、実際の支払いと同じ SkillUseRules.HpCost で求める
+                SkillData bloodFury = Find(SkillId.Raider_BloodFury);
                 return Find(SkillId.Raider_ChargedAxe)
-                    ?? (enemy.BattleEffects.EmpoweredAttacks == 0 &&
-                        enemy.hp > Mathf.Max(1, Mathf.CeilToInt(enemy.maxHp * BloodFuryHpCostRate))
-                        ? Find(SkillId.Raider_BloodFury)
+                    ?? (bloodFury != null &&
+                        enemy.BattleEffects.EmpoweredAttacks == 0 &&
+                        enemy.hp > SkillUseRules.HpCost(enemy, bloodFury)
+                        ? bloodFury
                         : null)
                     ?? Find(SkillId.Raider_CleavingBlow);
+            }
             case EnemyRole.Warden:
                 return (enemy.hp <= enemy.maxHp * RenewalHpThreshold ? Find(SkillId.Pilgrim_Renewal) : null)
                     ?? (!enemy.BattleEffects.HasWard ? Find(SkillId.Pilgrim_TalismanWard) : null)

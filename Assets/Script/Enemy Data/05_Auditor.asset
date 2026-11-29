@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d36da0d7caa2ec4ebf0fe0a29640db7, type: 3}
+  m_Name: 05_Auditor
+  m_EditorClassIdentifier: 
+  enemyName: "\u9B54\u5C0E\u76E3\u5BDF\u5B98"
+  prefab: {fileID: 9095362269178585866, guid: 7958f1d583712e04bbf6617b1bdcca14, type: 3}
+  maxHp: 1650
+  maxMp: 400
+  at: 13
+  mag: 31
+  def: 12
+  mdef: 35
+  evasionRate: 0
+  damageEffect: {fileID: 0}
+  skillList:
+  - {fileID: 11400000, guid: c0558632039f8fe4a925ed7e2ef73f9d, type: 2}
+  - {fileID: 11400000, guid: d9ff7d3455d0c7b4c915b03e0324ef5b, type: 2}
+  - {fileID: 11400000, guid: ce25de1311756d74cbea4bb7f7cef9d1, type: 2}
+  AnnouncementSkillName: {fileID: 11400000, guid: ce25de1311756d74cbea4bb7f7cef9d1, type: 2}
+  partDamageMultipliers: []
+  enemyType: 0
+  role: 3
+  Battlebgm: {fileID: 8300000, guid: e0333556678236449b855fe6bbd3144c, type: 3}

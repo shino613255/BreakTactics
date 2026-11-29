@@ -73,15 +73,17 @@ public sealed class BossRushPreparationUI : MonoBehaviour
         classSelection.Clear();
         commonSelection.Clear();
 
-        foreach (SkillData skill in controller.SelectedSkills)
+        // 確定済みの編成は、固有枠が先、自由枠が後ろの順に並んでいる
+        IReadOnlyList<SkillData> selected = controller.SelectedSkills;
+        for (int i = 0; i < selected.Count; i++)
         {
-            if (SkillUseRules.IsCommonSkill(skill))
+            if (i < BossRushRunState.ClassSkillCount)
             {
-                commonSelection.Add(skill);
+                classSelection.Add(selected[i]);
             }
             else
             {
-                classSelection.Add(skill);
+                commonSelection.Add(selected[i]);
             }
         }
 

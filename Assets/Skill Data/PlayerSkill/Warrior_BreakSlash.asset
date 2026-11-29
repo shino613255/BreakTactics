@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 1
   skillName: "\u7834\u7815\u65AC"
-  description: "\u7269\u7406P110/\u672C\u4F530.9\u500D\u30FB\u90E8\u4F4D1.6\u500D"
+  description: "\u90E8\u4F4D\u3092\u7815\u304F\u3053\u3068\u306B\u9577\u3051\u305F\u4E00\u6483\u3002\n\u672C\u4F53\u3078\u306E\u50B7\u306F\u6D45\u3044\u3002"
   mpCost: 8
   cooldown: 1
   skillType: 0
