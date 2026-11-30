@@ -2,19 +2,29 @@ using UnityEngine;
 
 public sealed class EnemyBattleState
 {
-    private const int BloodFuryAttackCount = 2;
-    private const float BloodFuryDamageMultiplier = 1.25f;
-    private const float WardDamageMultiplier = 0.7f;
+    // 補助スキルの数値はスキルデータから受け取り、効果が続く間ここに持っておく
+    private float wardDamageMultiplier = 1f;
+    private float empoweredAttackMultiplier = 1f;
 
     public bool HasWard { get; private set; }
 
     public int EmpoweredAttacks { get; private set; }
 
-    public void GrantWard() => HasWard = true;
+    // 次のプレイヤーターンが終わるまで、本体が受ける直接ダメージを damageMultiplier 倍にする
+    public void GrantWard(float damageMultiplier)
+    {
+        HasWard = true;
+        wardDamageMultiplier = damageMultiplier;
+    }
 
     public void EndPlayerTurn() => HasWard = false;
 
-    public void GrantBloodFury() => EmpoweredAttacks = BloodFuryAttackCount;
+    // 次の物理攻撃 count 回のダメージを multiplier 倍にする
+    public void GrantEmpoweredAttacks(int count, float multiplier)
+    {
+        EmpoweredAttacks = count;
+        empoweredAttackMultiplier = multiplier;
+    }
 
     public float ConsumePhysicalMultiplier()
     {
@@ -24,14 +34,16 @@ public sealed class EnemyBattleState
         }
 
         EmpoweredAttacks--;
-        return BloodFuryDamageMultiplier;
+        return empoweredAttackMultiplier;
     }
 
-    public int ReduceMainDirectDamage(int damage) => HasWard ? Mathf.Max(1, Mathf.RoundToInt(damage * WardDamageMultiplier)) : damage;
+    public int ReduceMainDirectDamage(int damage) => HasWard ? Mathf.Max(1, Mathf.RoundToInt(damage * wardDamageMultiplier)) : damage;
 
     public void Reset()
     {
         HasWard = false;
         EmpoweredAttacks = 0;
+        wardDamageMultiplier = 1f;
+        empoweredAttackMultiplier = 1f;
     }
 }

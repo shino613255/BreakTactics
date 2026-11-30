@@ -33,3 +33,5 @@
 
 **開発環境**　Unity 2023.2.22f1 / C#  
 Unityプロジェクトから起動する場合は、`Assets/Scenes/BossRush.unity` を開いて Play を押してください。
+
+**コード上の名前**　プレイヤーの職業は `Warrior`（戦士）・`Mage`（魔法使い）・`Berserker`（バーサーカー）の3つです。`Auditor`（魔導監察官）・`Pilgrim`（護符の巡礼者）・`Raider`（格闘家。データ名は `07_Fighter`）は敵の内部名で、職業ではありません。

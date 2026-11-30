@@ -4,21 +4,19 @@ using UnityEngine;
 public sealed class PlayerBattleState
 {
     private const float InsightMpCostRate = 0.8f;
-    private const float AimAccuracyBonus = 0.15f;
-    private const float AimPartDamageMultiplier = 1.25f;
     private const float MartialArtDamageMultiplier = 1.15f;
-    private const float WarCryDamageMultiplier = 1.25f;
-    private const int WarCryAttackCount = 2;
     private const float TacticalSlashBonusPerTechnique = 0.1f;
     private const float GuardSlashReduction = 0.25f;
     private const float DefensiveStanceDamageMultiplier = 0.85f;
-    private const float FrenzyDamageMultiplier = 2f;
-    // 使ったターンと次のターンの2ターン分。敵の行動が終わるたびに1減らす
-    private const int FrenzyTurnCount = 2;
 
     private readonly HashSet<PartType> learnedTechniques = new HashSet<PartType>();
     private int playerTurn;
     private int aimGrantedTurn;
+    // 補助スキルの数値はスキルデータから受け取り、効果が続く間ここに持っておく
+    private float aimAccuracyBonus;
+    private float aimPartDamageMultiplier = 1f;
+    private float empoweredAttackMultiplier = 1f;
+    private float frenzyDamageMultiplier = 1f;
 
     public int TechniqueCount => learnedTechniques.Count;
 
@@ -46,6 +44,10 @@ public sealed class PlayerBattleState
         IsAiming = false;
         EmpoweredAttacks = 0;
         FrenzyTurnsLeft = 0;
+        aimAccuracyBonus = 0f;
+        aimPartDamageMultiplier = 1f;
+        empoweredAttackMultiplier = 1f;
+        frenzyDamageMultiplier = 1f;
     }
 
     public bool LearnTechnique(PlayerRole role, BodyPart part)
@@ -88,27 +90,39 @@ public sealed class PlayerBattleState
     // 堅守と守りの一閃が重なったときは、強い方の軽減率を使う
     public void GrantGuard(float reduction) => GuardReduction = Mathf.Max(GuardReduction, reduction);
 
-    public void GrantAim()
+    public void GrantAim(float accuracyBonus, float partDamageMultiplier)
     {
         IsAiming = true;
         aimGrantedTurn = playerTurn;
+        aimAccuracyBonus = accuracyBonus;
+        aimPartDamageMultiplier = partDamageMultiplier;
     }
 
-    public void GrantWarCry() => EmpoweredAttacks = WarCryAttackCount;
+    // 次の物理攻撃 count 回のダメージを multiplier 倍にする。使い直した場合は回数を加算せず上書きする
+    public void GrantEmpoweredAttacks(int count, float multiplier)
+    {
+        EmpoweredAttacks = count;
+        empoweredAttackMultiplier = multiplier;
+    }
 
-    // 効果中に使い直した場合は、残りターンを加算せず2ターンに戻す
-    public void GrantFrenzy() => FrenzyTurnsLeft = FrenzyTurnCount;
+    // turns は使ったターンを含むターン数。敵の行動が終わるたびに1減らす
+    // 効果中に使い直した場合は、残りターンを加算せず turns に戻す
+    public void GrantFrenzy(int turns, float damageMultiplier)
+    {
+        FrenzyTurnsLeft = turns;
+        frenzyDamageMultiplier = damageMultiplier;
+    }
 
     public float ConsumeAttackEffects(SkillData skill, out float accuracyBonus, out float partMultiplier)
     {
-        accuracyBonus = IsAiming ? AimAccuracyBonus : 0f;
-        partMultiplier = IsAiming ? AimPartDamageMultiplier : 1f;
+        accuracyBonus = IsAiming ? aimAccuracyBonus : 0f;
+        partMultiplier = IsAiming ? aimPartDamageMultiplier : 1f;
         IsAiming = false;
         bool physical = skill == null || skill.skillType == SkillType.Physical;
         float multiplier = physical && HasMartialArt ? MartialArtDamageMultiplier : 1f;
         if (physical && EmpoweredAttacks > 0)
         {
-            multiplier *= WarCryDamageMultiplier;
+            multiplier *= empoweredAttackMultiplier;
             EmpoweredAttacks--;
         }
 
@@ -122,10 +136,10 @@ public sealed class PlayerBattleState
             GrantGuard(GuardSlashReduction);
         }
 
-        // 狂化は物理・魔法を問わず、通常攻撃とスキル攻撃のダメージを2倍にする
+        // 狂化は物理・魔法を問わず、通常攻撃とスキル攻撃のダメージに狂化の倍率をかける
         if (IsFrenzied)
         {
-            multiplier *= FrenzyDamageMultiplier;
+            multiplier *= frenzyDamageMultiplier;
         }
 
         return multiplier;
@@ -134,10 +148,10 @@ public sealed class PlayerBattleState
     public int ReduceDirectDamage(int damage)
     {
         float multiplier = (HasDefensiveStance ? DefensiveStanceDamageMultiplier : 1f) * (1f - GuardReduction);
-        // 狂化中は敵からの直接ダメージも2倍。毒・反射・自傷はこの処理を通らないので対象外
+        // 狂化中は敵からの直接ダメージにも狂化の倍率をかける。毒・反射・自傷はこの処理を通らないので対象外
         if (IsFrenzied)
         {
-            multiplier *= FrenzyDamageMultiplier;
+            multiplier *= frenzyDamageMultiplier;
         }
 
         return Mathf.Max(1, Mathf.RoundToInt(damage * multiplier));
