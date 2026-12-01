@@ -42,7 +42,7 @@ public static class SkillExecutor
             return result;
         }
 
-        // クールダウン中かどうかは TryPay（CanUse）で確認済み
+        // クールダウンは TryPay（CanUse）で判定済み。
         var cooldowns = attacker.GetComponent<SkillCooldowns>();
 
         result.executed = true;
@@ -52,7 +52,7 @@ public static class SkillExecutor
             return result;
         }
 
-        // 血気は物理攻撃の試行で消費するため、命中判定より先に倍率を確定する
+        // 血気は物理攻撃の試行で消費するため、命中判定より先に倍率を確定する。
         float attackMultiplier = skill.skillType == SkillType.Physical && attacker is EnemyManager boostedEnemy
             ? boostedEnemy.BattleEffects.ConsumePhysicalMultiplier()
             : 1f;
@@ -126,7 +126,7 @@ public static class SkillExecutor
 
             case SkillType.Heal:
             {
-                int heal = Mathf.Max(1, skill.power + Mathf.RoundToInt(attacker.mag * skill.multiplier));
+                int heal = Mathf.Max(1, skill.power + Mathf.RoundToInt(attacker.mag * skill.healmultiplier));
                 result.value = Heal(target, heal);
                 result.message = $"{attacker.name}の{skill.skillName}！\n{result.value}回復！";
                 break;
@@ -265,7 +265,7 @@ public static class SkillExecutor
         context.preparedPartDamageMultiplier = aimPartMultiplier;
     }
 
-    // スキルデータの補助効果（selfEffects）を上から順にかける。補助効果がないスキルは false を返し、通常の処理に進む
+    // selfEffects を上から順に適用する。補助効果がないスキルは false を返し、通常の処理に進む。
     private static bool ExecuteSelfEffects(UnitBase user, SkillData skill, ref Result result)
     {
         if (skill.selfEffects == null || skill.selfEffects.Count == 0)

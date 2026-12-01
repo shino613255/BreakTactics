@@ -131,8 +131,6 @@ public class BattleManager : MonoBehaviour
         enemy.SetPartViewVisible(isPartViewVisible);
         if (enemy.data != null && 
             enemy.data.role == EnemyRole.Tank &&
-            (enemy.data.enemyType == EnemyType.Normal || 
-            enemy.data.enemyType == EnemyType.Boss) &&
             enemy.GetComponent<SkillCooldowns>() == null)
         {
             enemy.gameObject.AddComponent<SkillCooldowns>();
@@ -233,7 +231,7 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        // クールダウン中かどうかは、上の CanUse で確認済み
+        // クールダウンは CanUse で判定済み。
         playerInputBlockedThroughFrame = Time.frameCount;
 
         if (selectedSkill.targetType == TargetType.Self)
@@ -370,7 +368,7 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        // 狙いなどは攻撃を試みた時点で消費するため、命中判定より先に反映する
+        // 狙いなどの効果は攻撃の試行時点で消費するため、命中判定より先に反映する。
         SkillExecutor.PreparePlayerAttack(player, ref ctx);
         waitingTap = false;
         isPlayerTurn = false;
@@ -391,7 +389,7 @@ public class BattleManager : MonoBehaviour
         var result = enemyParts.ApplyAttack(ctx);
 
         bool justBroken = !wasBroken && part.IsBroken;
-        bool techniqueLearned = justBroken && player.BattleEffects.LearnTechnique(player.Role, part);
+        bool techniqueLearned = justBroken && player.OnPartBroken(part);
         bool interrupted = TryInterruptEnemyAction(part, justBroken);
 
         TryApplyStatusEffect(ctx);
@@ -471,7 +469,7 @@ public class BattleManager : MonoBehaviour
 
     private int ApplyCounterDamage(int hpBefore)
     {
-        // 反射は実際に減った本体HPを基準にし、ガードの対象外として扱う
+        // 反射ダメージは実際に減った本体HPを基準とし、ガードの対象外とする。
         int reflectedDamage = enemy.GetCounterDamage(Mathf.Max(0, hpBefore - enemy.hp));
         if (reflectedDamage > 0)
         {
@@ -498,7 +496,7 @@ public class BattleManager : MonoBehaviour
     {
         if (useSelectedSkill && selectedPlayerSkill != null)
         {
-            // スキル選択時は予約だけにして、攻撃する部位が決まってからコストを支払う
+            // スキル選択時は予約のみ行い、攻撃部位の確定後にコストを支払う。
             if (!SkillUseRules.TryPay(player, enemy, selectedPlayerSkill, out string useError))
             {
                 ShowPlayerChoiceMessage(useError);
@@ -598,7 +596,7 @@ public class BattleManager : MonoBehaviour
         }
 
         message += $"\nダメージ：本体{result.mainDamage}／部位{result.partDamage}";
-        // 破壊できる部位は、攻撃後の残りHPと最大HPも表示する
+        // 破壊可能な部位は、攻撃後の部位HPと最大値も表示する。
         if (part.canBreak)
         {
             message += $"\n部位HP：{part.CurrentPartHp}／{part.maxPartHp}";
@@ -691,13 +689,12 @@ public class BattleManager : MonoBehaviour
 
     private bool UsesEnemyActionPlan(EnemyManager target)
     {
-        return target != null && target.data != null && target.data.enemyType == EnemyType.Normal &&
-            target.data.role == EnemyRole.Attacker && target.data.AnnouncementSkillName != null;
+        return target != null && target.data != null && target.data.UsesSameTurnAnnouncement;
     }
 
     private void PrepareEnemyAction()
     {
-        // 構え中の技を保持し、次のプレイヤーターンで同じ技を予告し直す
+        // 構え中の技を保持し、次のプレイヤーターンで再予告する。
         if (enemyActionPlan.isReady && enemyActionPlan.enemy == enemy && enemyActionPlan.remainingChargeTurns > 0)
         {
             enemyActionPlan.isTelegraphed = false;
@@ -724,7 +721,7 @@ public class BattleManager : MonoBehaviour
         enemyActionPlan = new EnemyActionPlan
         {
             enemy = enemy,
-            // 敵のクールダウンが1ターン進んだ後に使用できる技を予告する
+            // 敵のクールダウンを1ターン進めた時点で使用可能な技を予告する。
             skill = enemyAI.ChooseSkill(enemy, 1),
             isReady = true
         };
@@ -742,7 +739,7 @@ public class BattleManager : MonoBehaviour
 
     private bool TryInterruptEnemyAction(BodyPart part, bool justBroken)
     {
-        // 破壊済みの手を再攻撃しても妨害を繰り返せないようにする
+        // 破壊済みの手への再攻撃では妨害を発生させない。
         if (!justBroken || 
             part == null || 
             part.partType != PartType.Hand ||
@@ -785,8 +782,7 @@ public class BattleManager : MonoBehaviour
     {
         return target != null && 
             target.data != null && 
-            target.data.enemyType == EnemyType.Boss &&
-            target.data.role == EnemyRole.Tank && 
+            target.data.UsesHeavyAttackTactics &&
             target.data.AnnouncementSkillName != null &&
             target.data.AnnouncementSkillName.skillType == SkillType.Physical;
     }
@@ -795,14 +791,17 @@ public class BattleManager : MonoBehaviour
     {
         return target != null && 
             target.data != null && 
-            target.data.enemyType == EnemyType.Reinforced &&
-            target.data.role == EnemyRole.Attacker && 
-            target.data.AnnouncementSkillName != null;
+            target.data.UsesChargeOnceAnnouncement;
     }
 
     private bool UsesChargedAttack(EnemyManager target)
     {
-        return UsesBossHeavyAttack(target) || UsesEliteCharge(target) || ExpansionEnemyAction.UsesCharge(target);
+        return UsesBossHeavyAttack(target) || UsesEliteCharge(target) || UsesRoleCharge(target);
+    }
+
+    private bool UsesRoleCharge(EnemyManager target)
+    {
+        return target != null && target.data != null && target.data.UsesRoleCharge;
     }
 
     private void StartEnemyCharge(SkillData skill, int playerTurns)
@@ -864,7 +863,6 @@ public class BattleManager : MonoBehaviour
         enemy = null;
     }
 
-    // BattleManagerが無効になったときの後片付け
     private void OnDisable()
     {
         StopAllCoroutines();
@@ -909,7 +907,7 @@ public class BattleManager : MonoBehaviour
 
                 if (CombatantsAlive)
                 {
-                    // 最初の行動で脚を破壊した場合は、このターンから追加行動を許可する。
+                    // 最初の行動で脚を破壊した場合は、同じターンから追加行動を許可する。
                     playerActionCount = enemy.GetPlayerActionCount();
                 }
             }
@@ -947,7 +945,7 @@ public class BattleManager : MonoBehaviour
         isPlayerTurn = false;
         waitingTap = true;
         playerActionMessages = null;
-        // 脚破壊で増えた行動は同じターンなので、毒は最初の行動だけで進める
+        // 脚破壊による追加行動は同一ターン扱いのため、毒は最初の行動でのみ進行させる。
         int poisonDamage = isFirstActionOfTurn ? player.TickPoisonDamage() : 0;
         if (poisonDamage > 0)
         {
@@ -1097,27 +1095,27 @@ public class BattleManager : MonoBehaviour
             }
 
             skill = enemyAI.ChooseSkill(enemy, 0, player, UsesBossHeavyAttack(enemy));
-            if ((UsesEliteCharge(enemy) || ExpansionEnemyAction.UsesCharge(enemy)) && skill != null &&
+            if ((UsesEliteCharge(enemy) || UsesRoleCharge(enemy)) && skill != null &&
                 skill == enemy.data.AnnouncementSkillName)
             {
                 StartEnemyCharge(skill, SingleTurnCharge);
             }
 
             if ((UsesBossHeavyAttack(enemy) && enemyAI.PendingBossHeavyAttack != null) ||
-                ((UsesEliteCharge(enemy) || ExpansionEnemyAction.UsesCharge(enemy)) && enemyActionPlan.isReady))
+                ((UsesEliteCharge(enemy) || UsesRoleCharge(enemy)) && enemyActionPlan.isReady))
             {
                 yield return StartCoroutine(DialogTextManager.instance.ShowAndWait($"{enemy.name}は強力な一撃を構えた！", dialogPauseDuration));
                 yield break;
             }
         }
 
-        // 予告後の部位破壊で予約技が封印された場合は、敵の行動ごと中断する
+        // 予告後の部位破壊で予約技が封印された場合は、敵の行動を中断する。
         if (isBossHeavyAction && TankBossRoleAction.GetSealedSkills(enemy).Contains(skill))
         {
             isInterrupted = true;
         }
 
-        if (ExpansionEnemyAction.IsSealed(enemy, skill))
+        if (EnemySkillSeal.IsSealed(enemy, skill))
         {
             isInterrupted = true;
         }
@@ -1222,7 +1220,7 @@ public class BattleManager : MonoBehaviour
 
         DialogTextManager.instance.SetScenarios(new[] { message });
 
-        // 破棄の反映を待ち、購読側が次の戦闘を始められる状態で通知する。
+        // 破棄の反映後に通知し、購読側が次の戦闘を開始できる状態にする。
         yield return null;
         isEndingBattle = false;
         BattleFinished?.Invoke(result);

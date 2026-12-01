@@ -10,28 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd17adfced4963a4dab41014bc074f56, type: 3}
-  m_Name: Mage_ArcaneBurst
+  m_Name: Mage_Fire
   m_EditorClassIdentifier: 
-  id: 6
-  skillName: "\u30A2\u30FC\u30B1\u30A4\u30F3\u30D0\u30FC\u30B9\u30C8"
-  description: "\u81A8\u5927\u306A\u9B54\u529B\u3092\u6CE8\u304E\u8FBC\u307F\u3001\n\u672C\u4F53\u3092\u6483\u3061\u629C\u304F\u5927\u9B54\u6CD5\u3002"
-  mpCost: 45
-  cooldown: 3
+  id: 0
+  skillName: "\u30D5\u30A1\u30A4\u30E4\u30FC"
+  description: "\u708E\u306E\u9B54\u6CD5\u3067\u6575\u3092\u713C\u304F\u3002\n\u3068\u304D\u304A\u308A\u706B\u50B7\u3092\u8CA0\u308F\u305B\u308B\u3002"
+  mpCost: 20
+  cooldown: 0
   skillType: 1
-  effectPrefab: {fileID: 3872761929827260632, guid: 6f6d33645e5fdd049b649a96dae5940d, type: 3}
+  effectPrefab: {fileID: 725748389856807714, guid: 2959f07ec20e2e745a82db444708ecbd, type: 3}
   effectDuration: 1
   effectOffset: {x: 0, y: 0}
-  power: 360
-  multiplier: 1
+  power: 150
+  healmultiplier: 1
   accuracy: 1
   canCrit: 1
-  critBonus: 0
+  critBonus: 0.05
   targetType: 0
   canTargetPart: 1
-  mainDamageRate: 1.2
+  mainDamageRate: 1
   partDamageRate: 1
   statusEffect: {fileID: 11400000, guid: 440da4452168a284d891e5988c1740c1, type: 2}
   buff: {fileID: 0}
   debuff: {fileID: 0}
   applyChance: 0.1
+  mpDrain: 0
+  selfEffects: []
   se: {fileID: 0}

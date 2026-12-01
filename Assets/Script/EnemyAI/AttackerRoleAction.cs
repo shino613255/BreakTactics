@@ -6,7 +6,8 @@ public class AttackerRoleAction : IEnemyRoleAction
 {
     public SkillData ChooseSkill(
         EnemyManager enemy,
-        List<SkillData> pool
+        List<SkillData> pool,
+        PlayerManager player
     )
     {
         float hpRate =
@@ -43,7 +44,7 @@ public class AttackerRoleAction : IEnemyRoleAction
             ];
         }
 
-        // 使用できる攻撃スキルがない場合は通常攻撃
+        // 使用可能な攻撃スキルがない場合は通常攻撃。
         return null;
     }
 }

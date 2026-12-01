@@ -15,9 +15,9 @@ MonoBehaviour:
   playerName: "\u30D0\u30FC\u30B5\u30FC\u30AB\u30FC"
   role: 2
   portrait: {fileID: 21300000, guid: c2f283bc21041fd459d6bcdac9366e40, type: 3}
-  startMaxHp: 1500
+  startMaxHp: 1800
   startMaxMp: 120
-  startAt: 162
+  startAt: 144
   startMag: 15
   startDef: 0
   startMdef: 0

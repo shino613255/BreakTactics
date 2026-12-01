@@ -3,13 +3,13 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// デバッグ用の戦闘シミュレーター。ビルドには含まれない。
-// ダメージ計算・スキル実行・敵AI・部位破壊はゲーム本体の処理をそのまま呼び出し、
-// BattleManager の戦闘の流れ（ターン進行・予告・構え・妨害・カウンター）だけを演出なしで写している。
-// BattleManager の流れを変えたときは、Battle クラスも合わせて直すこと。
+// デバッグ用の戦闘シミュレーター（エディタ専用、ビルドには含まない）。
+// ダメージ計算・スキル実行・敵AI・部位破壊はゲーム本体の処理を呼び出し、
+// BattleManager の戦闘の流れ（ターン進行・予告・構え・妨害・カウンター）を演出なしで再現する。
+// BattleManager の流れを変更した場合は、Battle クラスも同様に変更すること。
 public static class BattleSimulator
 {
-    // Editor 側からは internal の BossRushRunState が見えないため、ここから公開する
+    // internal の BossRushRunState の値を Editor 側へ公開する。
     public const int ClassSkillCount = BossRushRunState.ClassSkillCount;
     public const int CommonSkillCount = BossRushRunState.CommonSkillCount;
 
@@ -26,7 +26,7 @@ public static class BattleSimulator
         public PlayerPolicy policy = PlayerPolicy.Standard;
         [Min(1)] public int battlesPerMatchup = 100;
         [Min(1)] public int maxTurns = 60;
-        // 0 のときは毎回ちがう乱数で実行する
+        // 0 の場合は実行ごとに異なる乱数を使う。
         public int seed = 0;
         public float playerCritRate = 0.02f;
         public float playerCritMultiplier = 2f;
@@ -58,7 +58,7 @@ public static class BattleSimulator
         }
     }
 
-    // 1回の実行の間だけ、乱数・ログ・作業用オブジェクトを用意して、終わったら元に戻す
+    // 実行中のみ乱数・ログ設定・作業用オブジェクトを用意し、終了時に元へ戻す。
     public sealed class Session : IDisposable
     {
         private readonly Settings settings;
@@ -78,7 +78,7 @@ public static class BattleSimulator
             savedRandomState = UnityEngine.Random.state;
             UnityEngine.Random.InitState(this.settings.seed != 0 ? this.settings.seed : Environment.TickCount);
 
-            // 部位HPなどの通常ログが1戦ごとに大量に出るため、実行中は警告とエラーだけにする
+            // 1戦ごとの大量の通常ログを抑えるため、実行中は警告とエラーのみ出力する。
             savedLogFilter = Debug.unityLogger.filterLogType;
             Debug.unityLogger.filterLogType = LogType.Warning;
 
@@ -141,7 +141,7 @@ public static class BattleSimulator
         {
             if (enemyObject != null)
             {
-                // BodyPart が部位の枠線用に作るマテリアルは、オブジェクトを消しても残るため個別に消す
+                // BodyPart が枠線用に生成するマテリアルはオブジェクト破棄後も残るため、個別に破棄する。
                 foreach (LineRenderer line in enemyObject.GetComponentsInChildren<LineRenderer>(true))
                 {
                     if (line.gameObject.name == "ColliderView" && line.sharedMaterial != null)
@@ -179,11 +179,11 @@ public static class BattleSimulator
 
     private sealed class Battle
     {
-        // BattleManager と同じ値
+        // BattleManager と同じ値。
         private const int BossHeavyChargeTurns = 2;
         private const int SingleTurnCharge = 1;
 
-        // 標準AIの判断基準
+        // 標準AIの判断基準。
         private const float HealHpRate = 0.35f;
         private const float FrenzyMinHpRate = 0.6f;
         private const float WarCryHpRate = 0.7f;
@@ -216,7 +216,7 @@ public static class BattleSimulator
             this.enemyAI = enemyAI;
             this.settings = settings;
             playerCooldowns = player.GetComponent<SkillCooldowns>();
-            // Editor では見つからない GetComponent が null 扱いのオブジェクトを返すため、?? ではなく == で確かめる
+            // Editor では GetComponent が未検出時に null 扱いのオブジェクトを返すため、?? ではなく == で判定する。
             enemyParts = enemy.GetComponent<EnemyPartsController>();
             if (enemyParts == null)
             {
@@ -224,9 +224,8 @@ public static class BattleSimulator
             }
             bodyParts = enemy.GetComponentsInChildren<BodyPart>();
 
-            // BattleManager.Setup と同じく、タンク系の敵にはクールダウンを持たせる
+            // BattleManager.Setup と同様に、タンクの敵にクールダウンを持たせる。
             if (enemy.data != null && enemy.data.role == EnemyRole.Tank &&
-                (enemy.data.enemyType == EnemyType.Normal || enemy.data.enemyType == EnemyType.Boss) &&
                 enemy.GetComponent<SkillCooldowns>() == null)
             {
                 enemy.gameObject.AddComponent<SkillCooldowns>();
@@ -244,7 +243,7 @@ public static class BattleSimulator
                 return new BattleOutcome { error = $"敵「{enemy.name}」に攻撃できる部位がありません。" };
             }
 
-            // BattleManager.BattleLoop と同じ順番で進める
+            // BattleManager.BattleLoop と同じ順序で進行する。
             while (CombatantsAlive && turns < settings.maxTurns)
             {
                 turns++;
@@ -261,7 +260,7 @@ public static class BattleSimulator
                     PlayerAct(i == 0);
                     if (CombatantsAlive)
                     {
-                        // 最初の行動で脚を破壊した場合は、このターンから追加行動になる
+                        // 最初の行動で脚を破壊した場合は、同じターンから追加行動とする。
                         playerActionCount = enemy.GetPlayerActionCount();
                     }
                 }
@@ -302,7 +301,7 @@ public static class BattleSimulator
 
             if (isFirstActionOfTurn && HasPlannedTelegraph())
             {
-                // 予告メッセージを見た扱いにする
+                // 予告メッセージは表示済みとして扱う。
                 plan.isTelegraphed = true;
             }
 
@@ -318,7 +317,7 @@ public static class BattleSimulator
                     }
                 }
 
-                // 使えなかったときは、ゲームでは選び直しになるため通常攻撃に切り替える
+                // 使用できない場合はゲームでは選び直しになるため、通常攻撃に切り替える。
                 action = new PlayerAction { part = ChoosePart(null) };
             }
 
@@ -366,13 +365,13 @@ public static class BattleSimulator
             bool justBroken = !wasBroken && part.IsBroken;
             if (justBroken)
             {
-                player.BattleEffects.LearnTechnique(player.Role, part);
+                player.OnPartBroken(part);
             }
 
             TryInterruptEnemyAction(part, justBroken);
             TryApplyStatusEffect(ctx);
 
-            // 反射は実際に減った本体HPを基準にし、ガードの対象外
+            // 反射ダメージは実際に減った本体HPを基準とし、ガードの対象外とする。
             int reflectedDamage = enemy.GetCounterDamage(Mathf.Max(0, hpBefore - enemy.hp));
             if (reflectedDamage > 0)
             {
@@ -458,7 +457,7 @@ public static class BattleSimulator
 
         private void PrepareEnemyAction()
         {
-            // 構え中の技を保持し、次のプレイヤーターンで同じ技を予告し直す
+            // 構え中の技を保持し、次のプレイヤーターンで再予告する。
             if (plan.isReady && plan.remainingChargeTurns > 0)
             {
                 plan.isTelegraphed = false;
@@ -484,7 +483,7 @@ public static class BattleSimulator
 
             plan = new EnemyActionPlan
             {
-                // 敵のクールダウンが1ターン進んだ後に使用できる技を予告する
+                // 敵のクールダウンを1ターン進めた時点で使用可能な技を予告する。
                 skill = enemyAI.ChooseSkill(enemy, 1),
                 isReady = true
             };
@@ -547,16 +546,16 @@ public static class BattleSimulator
                 }
 
                 skill = enemyAI.ChooseSkill(enemy, 0, player, UsesBossHeavyAttack());
-                if ((UsesEliteCharge() || ExpansionEnemyAction.UsesCharge(enemy)) && skill != null &&
+                if ((UsesEliteCharge() || UsesRoleCharge()) && skill != null &&
                     skill == enemy.data.AnnouncementSkillName)
                 {
                     StartEnemyCharge(skill, SingleTurnCharge);
                 }
 
                 if ((UsesBossHeavyAttack() && enemyAI.PendingBossHeavyAttack != null) ||
-                    ((UsesEliteCharge() || ExpansionEnemyAction.UsesCharge(enemy)) && plan.isReady))
+                    ((UsesEliteCharge() || UsesRoleCharge()) && plan.isReady))
                 {
-                    // 構えただけでこのターンは終わる
+                    // 構えた場合は、このターンの行動を終了する。
                     return;
                 }
             }
@@ -566,7 +565,7 @@ public static class BattleSimulator
                 isInterrupted = true;
             }
 
-            if (ExpansionEnemyAction.IsSealed(enemy, skill))
+            if (EnemySkillSeal.IsSealed(enemy, skill))
             {
                 isInterrupted = true;
             }
@@ -612,7 +611,7 @@ public static class BattleSimulator
 
         private void TryInterruptEnemyAction(BodyPart part, bool justBroken)
         {
-            // 破壊済みの手を再攻撃しても妨害を繰り返せない
+            // 破壊済みの手への再攻撃では妨害を発生させない。
             if (!justBroken ||
                 part == null ||
                 part.partType != PartType.Hand ||
@@ -629,30 +628,30 @@ public static class BattleSimulator
 
         private bool UsesEnemyActionPlan()
         {
-            return enemy.data != null && enemy.data.enemyType == EnemyType.Normal &&
-                enemy.data.role == EnemyRole.Attacker && enemy.data.AnnouncementSkillName != null;
+            return enemy.data != null && enemy.data.UsesSameTurnAnnouncement;
         }
 
         private bool UsesBossHeavyAttack()
         {
             return enemy.data != null &&
-                enemy.data.enemyType == EnemyType.Boss &&
-                enemy.data.role == EnemyRole.Tank &&
+                enemy.data.UsesHeavyAttackTactics &&
                 enemy.data.AnnouncementSkillName != null &&
                 enemy.data.AnnouncementSkillName.skillType == SkillType.Physical;
         }
 
         private bool UsesEliteCharge()
         {
-            return enemy.data != null &&
-                enemy.data.enemyType == EnemyType.Reinforced &&
-                enemy.data.role == EnemyRole.Attacker &&
-                enemy.data.AnnouncementSkillName != null;
+            return enemy.data != null && enemy.data.UsesChargeOnceAnnouncement;
+        }
+
+        private bool UsesRoleCharge()
+        {
+            return enemy != null && enemy.data != null && enemy.data.UsesRoleCharge;
         }
 
         private bool UsesChargedAttack()
         {
-            return UsesBossHeavyAttack() || UsesEliteCharge() || ExpansionEnemyAction.UsesCharge(enemy);
+            return UsesBossHeavyAttack() || UsesEliteCharge() || UsesRoleCharge();
         }
 
         // ---- プレイヤーの判断（シミュレーター独自） ----
@@ -725,14 +724,14 @@ public static class BattleSimulator
             BodyPart unbrokenHand = FindUnbrokenPart(PartType.Hand);
             bool unstoppableHit = telegraphed && unbrokenHand == null && UsesChargedAttack() && plan.remainingChargeTurns <= 1;
 
-            // 1. 毒は解毒する
+            // 1. 毒状態なら解毒する。
             SkillData antidote = selfSkills.Find(s => s.id == SkillId.Common_Antidote);
             if (player.IsPoisoned && antidote != null)
             {
                 return new PlayerAction { skill = antidote };
             }
 
-            // 2. HPが少ないときは回復する（回復量の多い順）
+            // 2. HPが少ない場合は回復する（回復量の多い順）。
             if (hpRate <= HealHpRate)
             {
                 SkillData heal = selfSkills.Find(s => s.id == SkillId.Berserker_WarCry)
@@ -744,20 +743,20 @@ public static class BattleSimulator
                 }
             }
 
-            // 3. 予告された技は、壊れていない手を壊して妨害を狙う
+            // 3. 予告された技は、未破壊の手を壊して妨害を狙う。
             if (telegraphed && unbrokenHand != null)
             {
                 return new PlayerAction { skill = ChooseBestAttack(attackSkills, unbrokenHand, true), part = unbrokenHand };
             }
 
-            // 4. 妨害できない大技が次に来るときは守る
+            // 4. 妨害できない大技が次に来る場合は防御する。
             SkillData guard = selfSkills.Find(s => s.id == SkillId.Common_Guard);
             if (unstoppableHit && guard != null)
             {
                 return new PlayerAction { skill = guard };
             }
 
-            // 5. 強化スキル
+            // 5. 強化スキルを使う。
             SkillData frenzy = selfSkills.Find(s => s.id == SkillId.Berserker_Frenzy);
             if (frenzy != null && !player.BattleEffects.IsFrenzied && hpRate >= FrenzyMinHpRate && !unstoppableHit)
             {
@@ -770,14 +769,14 @@ public static class BattleSimulator
                 return new PlayerAction { skill = warCry };
             }
 
-            // 6. MPが足りず攻撃スキルを使えないときはMPを回復する
+            // 6. MP不足で攻撃スキルを使えない場合はMPを回復する。
             SkillData manaCharge = selfSkills.Find(s => s.skillType == SkillType.RecoverMp);
             if (manaCharge != null && player.mp < player.maxMp && player.mp < CheapestAttackMpCost())
             {
                 return new PlayerAction { skill = manaCharge };
             }
 
-            // 7. カウンター中は反射で倒れないよう、本体ダメージの小さい攻撃にする
+            // 7. カウンター中は反射で倒れないよう、本体ダメージの小さい攻撃を選ぶ。
             if (enemy.GetCounterDamage(1) > 0)
             {
                 SkillData aim = selfSkills.Find(s => s.id == SkillId.Common_Aim);
@@ -789,7 +788,7 @@ public static class BattleSimulator
                 return ChooseSafeAttackDuringCounter(attackSkills);
             }
 
-            // 8. 部位破壊と本体ダメージの両方を見て、いちばん効果の高い攻撃を選ぶ
+            // 8. 部位破壊と本体ダメージの両方を評価し、最も効果の高い攻撃を選ぶ。
             return ChooseBestAttackOnAnyPart(attackSkills);
         }
 
@@ -851,7 +850,7 @@ public static class BattleSimulator
             foreach (SkillData skill in WithNormalAttack(attackSkills))
             {
                 EstimateDamage(skill, part, out float mainDamage, out float partDamage);
-                // 反射で倒れる攻撃は避け、残りは本体ダメージが小さく部位ダメージが大きいものを選ぶ
+                // 反射で倒れる攻撃を除外し、本体ダメージが小さく部位ダメージが大きいものを選ぶ。
                 if (mainDamage * CounterReflectRate >= player.hp && mainDamage < enemy.hp)
                 {
                     continue;
@@ -929,7 +928,7 @@ public static class BattleSimulator
                 SkillUseRules.CanUse(player, enemy, skill, out _);
         }
 
-        // 壊れていない部位を 脚 → 顔 → 手 の順に狙い、全部壊れたら倍率の高い部位を狙う
+        // 未破壊の部位を 脚 → 顔 → 手 の順に狙い、すべて破壊済みなら倍率の高い部位を狙う。
         private BodyPart ChoosePart(SkillData skill)
         {
             BodyPart unbrokenHand = FindUnbrokenPart(PartType.Hand);

@@ -15,14 +15,14 @@ MonoBehaviour:
   id: 24
   skillName: "\u72C2\u5316"
   description: "2\u30BF\u30FC\u30F3\u306E\u9593\u3001\u7406\u6027\u3092\u6368\u3066\u308B\u3002\n\u4E0E\u3048\u308B\u50B7\u3082\u53D7\u3051\u308B\u50B7\u3082\u500D\u306B\u306A\u308B\u3002"
-  mpCost: 10
+  mpCost: 25
   cooldown: 4
   skillType: 3
   effectPrefab: {fileID: 8771972552311404799, guid: bbf9e36a48d6c5648a13889afab076fd, type: 3}
   effectDuration: 1
   effectOffset: {x: 0, y: 0}
   power: 0
-  multiplier: 1
+  healmultiplier: 1
   accuracy: 1
   canCrit: 1
   critBonus: 0
@@ -40,3 +40,4 @@ MonoBehaviour:
     rate: 0
     multiplier: 2
     count: 2
+  se: {fileID: 0}

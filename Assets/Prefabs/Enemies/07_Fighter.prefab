@@ -271,7 +271,7 @@ MonoBehaviour:
   highlight: {fileID: 0}
   partType: 2
   canBreak: 1
-  maxPartHp: 875
+  maxPartHp: 360
   colliderLineWidth: 0.03
 --- !u!1 &2262177172328158127
 GameObject:
@@ -402,7 +402,7 @@ MonoBehaviour:
   highlight: {fileID: 0}
   partType: 0
   canBreak: 1
-  maxPartHp: 875
+  maxPartHp: 360
   colliderLineWidth: 0.03
 --- !u!1 &4245293639632090177
 GameObject:
@@ -530,7 +530,7 @@ MonoBehaviour:
   highlight: {fileID: 0}
   partType: 2
   canBreak: 1
-  maxPartHp: 875
+  maxPartHp: 360
   colliderLineWidth: 0.03
 --- !u!1 &5554158344162883133
 GameObject:
@@ -669,7 +669,7 @@ MonoBehaviour:
   highlight: {fileID: 0}
   partType: 1
   canBreak: 0
-  maxPartHp: 875
+  maxPartHp: 360
   colliderLineWidth: 0.03
 --- !u!1 &6330971640121478565
 GameObject:
@@ -838,5 +838,5 @@ MonoBehaviour:
   highlight: {fileID: 0}
   partType: 3
   canBreak: 1
-  maxPartHp: 875
+  maxPartHp: 360
   colliderLineWidth: 0.03

@@ -111,7 +111,7 @@ MonoBehaviour:
   highlight: {fileID: 1432914347301905836}
   partType: 1
   canBreak: 0
-  maxPartHp: 1137
+  maxPartHp: 1150
   colliderLineWidth: 0.03
 --- !u!212 &1432914347301905836
 SpriteRenderer:
@@ -324,7 +324,7 @@ MonoBehaviour:
   highlight: {fileID: 5575706981057878151}
   partType: 3
   canBreak: 1
-  maxPartHp: 1137
+  maxPartHp: 1150
   colliderLineWidth: 0.03
 --- !u!212 &5575706981057878151
 SpriteRenderer:
@@ -543,7 +543,7 @@ MonoBehaviour:
   highlight: {fileID: 8949943992243536846}
   partType: 2
   canBreak: 1
-  maxPartHp: 1137
+  maxPartHp: 1150
   colliderLineWidth: 0.03
 --- !u!212 &8949943992243536846
 SpriteRenderer:
@@ -721,7 +721,7 @@ MonoBehaviour:
   highlight: {fileID: 1171415017522418611}
   partType: 2
   canBreak: 1
-  maxPartHp: 1137
+  maxPartHp: 1150
   colliderLineWidth: 0.03
 --- !u!212 &1171415017522418611
 SpriteRenderer:
@@ -882,9 +882,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d51a9c02e04952b4fad17543c4de3765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  team: 0
-  attackElement: 0
-  resistElement: 0
   maxHp: 34
   hp: 34
   maxMp: 40
@@ -896,7 +893,9 @@ MonoBehaviour:
   evasionRate: 0
   critRate: 0.02
   critMultiplier: 2
-  skillMultiplier: 2
+  damageShakeDuration: 0.3
+  damageShakeStrength: 0.5
+  damageShakeVibrato: 20
   data: {fileID: 11400000, guid: c8395baa47ca2c44ebb70e6a50b505ad, type: 2}
   damageEffect: {fileID: 9097266074469352976, guid: b8bcaa88d4434f14baaf382faae2fb02, type: 3}
 --- !u!114 &3328237819014090206
@@ -1078,7 +1077,7 @@ MonoBehaviour:
   highlight: {fileID: 2103966691105812521}
   partType: 0
   canBreak: 1
-  maxPartHp: 1137
+  maxPartHp: 1150
   colliderLineWidth: 0.03
 --- !u!212 &2103966691105812521
 SpriteRenderer:

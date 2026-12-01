@@ -64,7 +64,7 @@ internal sealed class BossRushRunState
         {
             SkillData classSkill = classSkills[i];
 
-            // 固有スキルかどうかは、職業データの Class Skills に登録されているかだけで判定する
+            // 固有スキルの判定は、職業データの Class Skills への登録のみで行う。
             if (classSkill == null ||
                 !IsSkillRegistered(classSkill, classCandidates))
             {
@@ -85,7 +85,7 @@ internal sealed class BossRushRunState
         {
             SkillData commonSkill = commonSkills[i];
 
-            // 共通スキルかどうかは、シーンの Common Skills に登録されているかだけで判定する
+            // 共通スキルの判定は、シーンの Common Skills への登録のみで行う。
             if (commonSkill == null ||
                 !IsSkillRegistered(commonSkill, commonCandidates))
             {
@@ -99,11 +99,11 @@ internal sealed class BossRushRunState
                 return false;
             }
 
-            // 戦闘のスキル欄でも固有枠が先に並ぶよう、自由枠はその後ろに詰める
+            // 固有枠を先頭に、自由枠をその後ろに並べる。
             equipped[i + ClassSkillCount] = commonSkill;
         }
 
-        // 編成の検証をすべて通過してから、職業変更回数と編成を確定する
+        // 編成の検証をすべて通過した後に、職業変更回数と編成を確定する。
         if (CurrentPlayer != null && CurrentPlayer.role != player.role)
         {
             ClassChangesUsed++;

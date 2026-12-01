@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd17adfced4963a4dab41014bc074f56, type: 3}
-  m_Name: Skill_KingsHeavyAttack
+  m_Name: King_KingsHeavyAttack
   m_EditorClassIdentifier: 
   skillName: "\u738B\u306E\u91CD\u6483"
   description: 

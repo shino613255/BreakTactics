@@ -14,17 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: "\u5FCD\u8005"
   prefab: {fileID: 4235716888136053994, guid: 0d1c3bdec8f2bc24688809d89983ab43, type: 3}
-  maxHp: 937
-  maxMp: 0
-  at: 15
-  mag: 11
+  maxHp: 1756
+  maxMp: 800
+  at: 42
+  mag: 22
   def: 8
-  mdef: 10
-  evasionRate: 0.3
+  mdef: 8
+  evasionRate: 0.666
   damageEffect: {fileID: 9097266074469352976, guid: b8bcaa88d4434f14baaf382faae2fb02, type: 3}
-  skillList: []
+  skillList:
+  - {fileID: 11400000, guid: cdec6708bedcbfa478639df68e26a21d, type: 2}
+  - {fileID: 11400000, guid: f9bb1f4baaf8ba0459b462a289a95a32, type: 2}
   AnnouncementSkillName: {fileID: 0}
+  announcementStyle: 0
+  burnDamageRate: 0.05
   partDamageMultipliers: []
-  enemyType: 0
   role: 2
   Battlebgm: {fileID: 8300000, guid: 08618d48480beb546996d7b07b8daa33, type: 3}

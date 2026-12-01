@@ -6,7 +6,8 @@ public class TankRoleAction : IEnemyRoleAction
 {
     public SkillData ChooseSkill(
         EnemyManager enemy,
-        List<SkillData> pool
+        List<SkillData> pool,
+        PlayerManager player
     )
     {
         return ChooseSkill(enemy, pool, true);
@@ -33,7 +34,7 @@ public class TankRoleAction : IEnemyRoleAction
                 s.skillType == SkillType.Heal
             );
 
-        // 通常タンクの防御バフ選択は魔法防御に限定する
+        // 通常タンクの防御バフ選択は魔法防御に限定する。
 
         if (
             !enemy.IsMagicDefenseBuffed &&

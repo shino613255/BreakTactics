@@ -18,7 +18,10 @@ public class EnemyAI : MonoBehaviour
         {
             { EnemyRole.Attacker, new AttackerRoleAction() },
             { EnemyRole.Tank, new TankRoleAction() },
-            { EnemyRole.Speed, new SpeedRoleAction() }
+            { EnemyRole.Speed, new SpeedRoleAction() },
+            { EnemyRole.Caster, new CasterRoleAction() },
+            { EnemyRole.Brute, new BruteRoleAction() },
+            { EnemyRole.Warden, new WardenRoleAction() }
         };
     }
 
@@ -56,8 +59,8 @@ public class EnemyAI : MonoBehaviour
             .Where(s => s.mpCost <= enemy.mp)
             .Where(s => cooldowns == null || cooldowns.IsReadyAfterTicks(s, cooldownTicksBeforeAction))
             .ToList();
-        // ボスはスキル候補が空でも、現在HPに応じた戦術の解禁を判定する
-        if (enemy.data.enemyType == EnemyType.Boss && enemy.data.role == EnemyRole.Tank)
+        // 重撃を使うタンクは、スキル候補が空でも現在HPに応じた戦術の解禁を判定する。
+        if (enemy.data.UsesHeavyAttackTactics)
         {
             return tankBossAction.ChooseSkill(enemy, pool, player, allowBossHeavyAttackStance);
         }
@@ -67,14 +70,9 @@ public class EnemyAI : MonoBehaviour
             return null;
         }
 
-        if (enemy.data.role == EnemyRole.Caster || enemy.data.role == EnemyRole.Brute || enemy.data.role == EnemyRole.Warden)
-        {
-            return ExpansionEnemyAction.Choose(enemy, pool, player);
-        }
-
         if (roleActions != null && roleActions.TryGetValue(enemy.data.role, out IEnemyRoleAction roleAction))
         {
-            return roleAction.ChooseSkill(enemy, pool);
+            return roleAction.ChooseSkill(enemy, pool, player);
         }
 
         return null;

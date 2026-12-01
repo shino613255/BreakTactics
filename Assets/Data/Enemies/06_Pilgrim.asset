@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d36da0d7caa2ec4ebf0fe0a29640db7, type: 3}
   m_Name: 06_Pilgrim
   m_EditorClassIdentifier: 
-  enemyName: "\u8B77\u7B26\u306E\u5DE1\u793C\u8005"
+  enemyName: "\u5DE1\u793C\u8005"
   prefab: {fileID: 8845660716024311610, guid: 704819b2ea7f9c042abe4fddc402d1da, type: 3}
-  maxHp: 2100
-  maxMp: 450
-  at: 11
-  mag: 22
+  maxHp: 4200
+  maxMp: 900
+  at: 16
+  mag: 32
   def: 15
-  mdef: 35
+  mdef: 115
   evasionRate: 0
   damageEffect: {fileID: 0}
   skillList:
@@ -27,7 +27,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d7db39567b7bb5a41ab14a382bbbde7f, type: 2}
   - {fileID: 11400000, guid: 036444af6cd5a99458bf2ddc2aada712, type: 2}
   AnnouncementSkillName: {fileID: 0}
+  announcementStyle: 0
+  burnDamageRate: 0.05
   partDamageMultipliers: []
-  enemyType: 0
   role: 5
   Battlebgm: {fileID: 8300000, guid: 094266619bffd14479fa733cb3777402, type: 3}

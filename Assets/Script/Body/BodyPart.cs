@@ -30,7 +30,7 @@ public class BodyPart : MonoBehaviour
 
     public bool IsBroken => canBreak && partHp <= 0;
 
-    // 戦闘メッセージで残りの部位HPを表示するため、読み取りだけ公開する
+    // 戦闘メッセージの部位HP表示用（読み取り専用）。
     public int CurrentPartHp => partHp;
 
     private void Awake()
@@ -199,7 +199,7 @@ public class BodyPart : MonoBehaviour
         if (!highlight.enabled)
             return;
 
-        // 選択中の部位が分かるよう、部位確認用の色より白を優先する
+        // 選択中の部位は、部位確認用の色より白の表示を優先する。
         if (isSelected)
         {
             highlight.color = new Color(1f, 1f, 1f, 0.7f);
@@ -237,7 +237,7 @@ public class BodyPart : MonoBehaviour
         int before = partHp;                                                
         partHp -= damage;
 
-        // 破壊不可部位はHPが0にならないよう最低1を維持する
+        // 破壊不可部位のHPは最低1を維持する。
         if (!canBreak)
         {
             if (partHp <= 0) partHp = 1;
@@ -266,7 +266,7 @@ public class BodyPart : MonoBehaviour
     {
         if (maxPartHp < 1) maxPartHp = 1;
 
-        // 腹部は破壊対象ではない仕様のため、Inspector上でも破壊不可に固定する
+        // 腹部は破壊不可の仕様のため、Inspector 上でも破壊不可に固定する。
         if (partType == PartType.Belly) canBreak = false;                   
     }
 }

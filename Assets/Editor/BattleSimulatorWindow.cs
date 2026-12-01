@@ -6,8 +6,8 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// メニュー「BreakTactics > 戦闘シミュレーター」から開くデバッグ用ウィンドウ。
-// 職業×敵の組み合わせごとに戦闘を繰り返し、勝率を表にする。戦闘そのものは BattleSimulator が行う。
+// 戦闘シミュレーターのエディタウィンドウ（メニュー：BreakTactics > 戦闘シミュレーター）。
+// 職業×敵の組み合わせごとに戦闘を繰り返し、勝率を集計する。戦闘処理は BattleSimulator が担う。
 public sealed class BattleSimulatorWindow : EditorWindow
 {
     private const string PendingRunKey = "BreakTactics.BattleSimulator.PendingRun";
@@ -122,7 +122,7 @@ public sealed class BattleSimulatorWindow : EditorWindow
         EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
     }
 
-    // 「実行」をPlayモード外で押したときは、Playモードに入ってから自動で実行する
+    // Playモード外で実行した場合は、Playモード移行後に自動で実行する。
     private static void OnPlayModeStateChanged(PlayModeStateChange state)
     {
         if (state != PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool(PendingRunKey, false))
@@ -429,7 +429,7 @@ public sealed class BattleSimulatorWindow : EditorWindow
         {
             foreach (int[] commonIndices in Combinations(commonCandidates.Count, BattleSimulator.CommonSkillCount))
             {
-                // ゲームと同じく、固有枠を先、自由枠を後ろに並べる
+                // 編成は固有枠、自由枠の順に並べる（ゲーム本体と同じ）。
                 SkillData[] skills = classIndices.Select(i => classCandidates[i])
                     .Concat(commonIndices.Select(i => commonCandidates[i]))
                     .ToArray();
@@ -503,7 +503,7 @@ public sealed class BattleSimulatorWindow : EditorWindow
     {
         if (!EditorApplication.isPlaying)
         {
-            // 敵AIや部位の初期化（Awake）が動くよう、Playモード中に実行する
+            // 敵AI・部位の初期化（Awake）を動かすため、Playモード中に実行する。
             SessionState.SetBool(PendingRunKey, true);
             EditorApplication.EnterPlaymode();
             return;
@@ -922,7 +922,7 @@ public sealed class BattleSimulatorWindow : EditorWindow
         return valid.Count > 0 ? valid.Average() : float.NaN;
     }
 
-    // 重複なしで3体選ぶすべての組み合わせについて、3連勝する確率の平均
+    // 重複なしで3体を選ぶ全組み合わせについて、3連勝する確率の平均を求める。
     private static float ThreeBattleClearRate(List<float> winRates)
     {
         int n = winRates.Count;

@@ -28,8 +28,8 @@ public class SkillData : ScriptableObject
     [Header("威力")]
     [Tooltip("固定加算ダメージ/回復（使わないなら0でOK）")]
     public int power = 0;
-    [Tooltip("AT/MAGなどのステータスに掛けるスキル倍率")]
-    public float multiplier = 1f;
+    [Tooltip("回復スキルに掛ける倍率")]
+    public float healmultiplier = 1f;
 
     [Header("命中率（0〜1）")]
     public float accuracy = 1f;

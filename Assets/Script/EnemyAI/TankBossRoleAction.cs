@@ -18,10 +18,11 @@ public class TankBossRoleAction : IEnemyRoleAction
 
     public SkillData ChooseSkill(
         EnemyManager enemy,
-        List<SkillData> pool
+        List<SkillData> pool,
+        PlayerManager player
     )
     {
-        return ChooseSkill(enemy, pool, null);
+        return ChooseSkill(enemy, pool, player, false);
     }
 
     public SkillData ChooseSkill(
@@ -46,7 +47,7 @@ public class TankBossRoleAction : IEnemyRoleAction
         SkillData heavyAttack = pool.Find(skill =>
             skill == enemy.data.AnnouncementSkillName &&
             skill.skillType == SkillType.Physical);
-        // 重撃は必ず構えを経由させるため、通常の候補から外す
+        // 重撃は必ず構えを経由させるため、通常の候補から除外する。
         pool = pool.FindAll(skill => skill != enemy.data.AnnouncementSkillName);
 
         if (allowHeavyAttackStance && pendingHeavyAttack != null)
@@ -58,7 +59,7 @@ public class TankBossRoleAction : IEnemyRoleAction
                     s.statusEffect.type == StatusEffectType.Poison)
                 : null;
 
-        // HP半分以下の専用行動は、使える候補が見つかったときに使用済みにする
+        // HP半分以下の専用行動は、使用可能な候補が見つかった時点で使用済みとする。
         if (
             hpRate <= 0.5f &&
             !bossGimmickUsed
@@ -128,7 +129,7 @@ public class TankBossRoleAction : IEnemyRoleAction
         if (allowHeavyAttackStance && heavyAttackUnlocked && heavyAttack != null &&
             enemy.IsAlive && player != null && player.IsAlive)
         {
-            // 重撃の構えを後回しにできるのは一度だけ
+            // 重撃の構えを後回しにできるのは1回のみ。
             if (fallbackSkill != null && !heavyAttackDeferred)
             {
                 heavyAttackDeferred = true;
@@ -148,7 +149,7 @@ public class TankBossRoleAction : IEnemyRoleAction
     {
         var sealedSkills = new List<SkillData>();
         if (enemy == null || enemy.data == null ||
-            enemy.data.enemyType != EnemyType.Boss || enemy.data.role != EnemyRole.Tank)
+            !enemy.data.UsesHeavyAttackTactics)
             return sealedSkills;
 
         int brokenHands = 0;

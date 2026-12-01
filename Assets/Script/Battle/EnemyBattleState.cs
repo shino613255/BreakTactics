@@ -2,7 +2,7 @@ using UnityEngine;
 
 public sealed class EnemyBattleState
 {
-    // 補助スキルの数値はスキルデータから受け取り、効果が続く間ここに持っておく
+    // 補助スキル由来の効果量。付与時にスキルデータから受け取る。
     private float wardDamageMultiplier = 1f;
     private float empoweredAttackMultiplier = 1f;
 
@@ -10,7 +10,7 @@ public sealed class EnemyBattleState
 
     public int EmpoweredAttacks { get; private set; }
 
-    // 次のプレイヤーターンが終わるまで、本体が受ける直接ダメージを damageMultiplier 倍にする
+    // 次のプレイヤーターン終了まで、本体が受ける直接ダメージを damageMultiplier 倍にする。
     public void GrantWard(float damageMultiplier)
     {
         HasWard = true;
@@ -19,7 +19,7 @@ public sealed class EnemyBattleState
 
     public void EndPlayerTurn() => HasWard = false;
 
-    // 次の物理攻撃 count 回のダメージを multiplier 倍にする
+    // 次の物理攻撃 count 回のダメージを multiplier 倍にする。
     public void GrantEmpoweredAttacks(int count, float multiplier)
     {
         EmpoweredAttacks = count;

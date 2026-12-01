@@ -6,7 +6,8 @@ public class SpeedRoleAction : IEnemyRoleAction
 {
     public SkillData ChooseSkill(
         EnemyManager enemy,
-        List<SkillData> pool
+        List<SkillData> pool,
+        PlayerManager player
     )
     {
         if (pool == null || pool.Count == 0)
@@ -24,7 +25,7 @@ public class SpeedRoleAction : IEnemyRoleAction
             ];
         }
 
-        // スキルを使用しない場合は通常攻撃
+        // スキルを使用しない場合は通常攻撃。
         return null;
     }
 }

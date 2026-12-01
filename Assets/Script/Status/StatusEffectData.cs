@@ -25,7 +25,7 @@ public class StatusEffectData : ScriptableObject
             return 0;
         }
 
-        // 固定ダメージが設定されている場合は割合ダメージより優先する
+        // 固定ダメージが設定されている場合は、割合ダメージより優先する。
         if (tickDamageFlat > 0)
         {
             return Mathf.Max(

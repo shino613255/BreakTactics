@@ -25,10 +25,10 @@ public class DialogTextManager : MonoBehaviour
     private int lastAdvanceFrame = -1;
     private bool isAdvancePointerHeld;
     private int lastAdvanceReleaseFrame = -1;
-    // 表示内容が差し替わったら、古いメッセージの表示待ちを打ち切る
+    // 表示内容の差し替え時は、古いメッセージの表示待ちを打ち切る。
     private int displayVersion;
 
-    // 会話送りに使ったクリックは、マウスを離したフレームまで戦闘入力に回さない
+    // 会話送りに使ったクリックは、マウスを離したフレームまで戦闘入力に渡さない。
     public bool ConsumedClickThisFrame =>
         lastAdvanceFrame == Time.frameCount ||
         lastAdvanceReleaseFrame == Time.frameCount ||
@@ -87,7 +87,7 @@ public class DialogTextManager : MonoBehaviour
 
         int displayCharacterCount;
 
-        // クリックによる全文表示後は表示文字数を固定する
+        // クリックによる全文表示後は表示文字数を固定する。
         if (timeUntilDisplay <= 0f)
         {
             displayCharacterCount = currentText.Length;
@@ -101,7 +101,7 @@ public class DialogTextManager : MonoBehaviour
 
         displayCharacterCount = Mathf.Clamp(displayCharacterCount, 0, currentText.Length);
 
-        // 表示文字数が変わったときだけUIを更新する
+        // 表示文字数が変化した場合のみUIを更新する。
         if (displayCharacterCount != lastUpdateCharacter)
         {
             uiText.text = currentText.Substring(0, displayCharacterCount);

@@ -44,7 +44,7 @@ public static class SkillUseRules
             return false;
         }
 
-        // 編成したスキルは、準備画面で職業データの Class Skills と共通スキルの登録を確認済み
+        // 編成時に Class Skills と Common Skills への登録を検証済み。
         if (user is PlayerManager player && !player.HasSkill(skill))
         {
             reason = "この職業では使用できないスキル。";
@@ -59,7 +59,7 @@ public static class SkillUseRules
             return false;
         }
 
-        if (user is EnemyManager enemy && ExpansionEnemyAction.IsSealed(enemy, skill))
+        if (user is EnemyManager enemy && EnemySkillSeal.IsSealed(enemy, skill))
         {
             return false;
         }

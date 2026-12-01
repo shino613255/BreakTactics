@@ -1,6 +1,6 @@
 public enum SkillId
 {
-    // 数値で保存されたスキルIDを保つため、既存の並びは固定する
+    // 数値で保存されるため、既存の並びは変更しない。
     None = 0,
     Warrior_BreakSlash,
     Warrior_GuardSlash,
@@ -25,11 +25,11 @@ public enum SkillId
     Pilgrim_TalismanBolt,
     Pilgrim_TalismanWard,
     Pilgrim_Renewal,
-    // 後から追加した固有スキル。番号を保つため末尾に置く
+    // 後から追加したスキル。番号を保つため末尾に追加する。
     Berserker_Frenzy,
     Mage_ManaCharge,
-    // 魔法使い専用のヒール。敵用のヒール（ID None）とは別のスキルデータ
+    // 魔法使い専用のヒール。敵用のヒール（ID None）とは別のスキルデータ。
     Mage_Heal,
-    // 自由スキル（全職業共通）のヒール。敵用・魔法使い用とは別のスキルデータ
+    // 自由スキル用のヒール。対応するスキルデータは現在なし。
     Common_Heal
 }

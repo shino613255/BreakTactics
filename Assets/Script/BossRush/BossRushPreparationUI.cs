@@ -31,7 +31,7 @@ public sealed class BossRushPreparationUI : MonoBehaviour
     [SerializeField] private SkillCard[] classCards;
     [SerializeField] private SkillCard[] commonCards;
 
-    // Inspectorには固有枠、自由枠の順で表示欄を登録する
+    // 表示欄は固有枠、自由枠の順で登録する。
     [SerializeField] private TMP_Text[] selectedSlots;
     [SerializeField] private TMP_Text selectedRole;
     [SerializeField] private TMP_Text remainingChanges;
@@ -73,7 +73,7 @@ public sealed class BossRushPreparationUI : MonoBehaviour
         classSelection.Clear();
         commonSelection.Clear();
 
-        // 確定済みの編成は、固有枠が先、自由枠が後ろの順に並んでいる
+        // 確定済みの編成は、固有枠、自由枠の順に並ぶ。
         IReadOnlyList<SkillData> selected = controller.SelectedSkills;
         for (int i = 0; i < selected.Count; i++)
         {
@@ -125,7 +125,7 @@ public sealed class BossRushPreparationUI : MonoBehaviour
         {
             draftPlayer = player;
 
-            // 自由枠は職業に依存しないので、職業を変えても残す
+            // 自由枠は職業に依存しないため、職業変更後も保持する。
             classSelection.Clear();
         }
 

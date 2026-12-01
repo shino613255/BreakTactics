@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: "\u9B54\u5C0E\u76E3\u5BDF\u5B98"
   prefab: {fileID: 9095362269178585866, guid: 7958f1d583712e04bbf6617b1bdcca14, type: 3}
-  maxHp: 1650
-  maxMp: 400
-  at: 13
-  mag: 31
+  maxHp: 3300
+  maxMp: 800
+  at: 20
+  mag: 38
   def: 12
-  mdef: 35
+  mdef: 105
   evasionRate: 0
   damageEffect: {fileID: 0}
   skillList:
@@ -27,7 +27,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d9ff7d3455d0c7b4c915b03e0324ef5b, type: 2}
   - {fileID: 11400000, guid: ce25de1311756d74cbea4bb7f7cef9d1, type: 2}
   AnnouncementSkillName: {fileID: 11400000, guid: ce25de1311756d74cbea4bb7f7cef9d1, type: 2}
+  announcementStyle: 0
+  burnDamageRate: 0.05
   partDamageMultipliers: []
-  enemyType: 0
   role: 3
   Battlebgm: {fileID: 8300000, guid: e0333556678236449b855fe6bbd3144c, type: 3}

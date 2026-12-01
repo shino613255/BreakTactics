@@ -7,9 +7,6 @@ public class EnemyManager : UnitBase
     private const int PlayerActionsAfterLegBreak = 2;
     private const int FaceBreakDefenseReduction = 20;
     private const float CounterDamageMultiplier = 1.7f;
-    private const float NormalBurnRate = 0.05f;
-    private const float ReinforcedBurnRate = 0.03f;
-    private const float BossBurnRate = 0.02f;
 
     [Header("Damage Feedback")]
     [SerializeField] private float damageShakeDuration = 0.3f;
@@ -59,8 +56,7 @@ public class EnemyManager : UnitBase
 
     private bool isCounterActive;
 
-    public bool CanActivateCounter => IsAlive && !isCounterActive && data != null && data.role == EnemyRole.Tank &&
-        (data.enemyType == EnemyType.Normal || data.enemyType == EnemyType.Boss);
+    public bool CanActivateCounter => IsAlive && !isCounterActive && data != null && data.role == EnemyRole.Tank;
 
     public void ActivateCounter()
     {
@@ -197,7 +193,7 @@ public class EnemyManager : UnitBase
             return false;
         }
 
-        // 状態異常は同時に1種類だけ保持する
+        // 状態異常は同時に1種類のみ保持する。
         if (currentStatusEffect != StatusEffectType.None && currentStatusEffect != StatusEffectType.Burn)
         {
             return false;
@@ -221,13 +217,13 @@ public class EnemyManager : UnitBase
             return false;
         }
 
-        // 状態異常は同時に1種類だけ保持する
+        // 状態異常は同時に1種類のみ保持する。
         if (currentStatusEffect != StatusEffectType.None && currentStatusEffect != StatusEffectType.Frozen)
         {
             return false;
         }
 
-        // 再付与で能力低下が重複しないよう、初回だけ減少させる
+        // 能力低下の重複を防ぐため、初回付与時のみ減少させる。
         if (!IsFrozen)
         {
             frozenAtDown = Mathf.RoundToInt(at * effect.statDownRate);
@@ -254,22 +250,7 @@ public class EnemyManager : UnitBase
             return 0;
         }
 
-        float burnRate;
-        switch (data.enemyType)
-        {
-            case EnemyType.Boss:
-                burnRate = BossBurnRate;
-                break;
-            case EnemyType.Reinforced:
-                burnRate = ReinforcedBurnRate;
-                break;
-            case EnemyType.Normal:
-            default:
-                burnRate = NormalBurnRate;
-                break;
-        }
-
-        int damage = Mathf.FloorToInt(maxHp * burnRate);
+        int damage = Mathf.FloorToInt(maxHp * data.burnDamageRate);
         damage = Mathf.Max(1, damage);
         TakeDamageRaw(damage);
         remainingBurnTurns--;
@@ -330,7 +311,7 @@ public class EnemyManager : UnitBase
 
     private void Start()
     {
-        // 生成直後にSetupで初期化済みなら、StartでHPや能力値を戻さない
+        // Setup で初期化済みの場合は、Start で HP・能力値を再設定しない。
         if (initialized)
         {
             return;
@@ -387,7 +368,7 @@ public class EnemyManager : UnitBase
         DOTween.Kill(transform);
     }
 
-    // 敵の破棄は戦闘終了処理に任せ、勝敗確定まで参照を残す
+    // 敵の破棄は戦闘終了処理が行うため、勝敗確定まで参照を保持する。
     public void TakeDamageRaw(int damage)
     {
         damage = Mathf.Max(1, damage);

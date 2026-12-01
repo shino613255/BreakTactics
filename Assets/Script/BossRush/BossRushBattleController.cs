@@ -8,7 +8,7 @@ public sealed class BossRushBattleController : MonoBehaviour
     [Serializable]
     internal sealed class ClassOption
     {
-        // 固有スキルの候補は職業データ（PlayerData.classSkills）に設定する
+        // 固有スキルの候補は職業データ（PlayerData.classSkills）で設定する。
         [SerializeField] private PlayerData player;
 
         public PlayerData Player => player;
@@ -78,7 +78,7 @@ public sealed class BossRushBattleController : MonoBehaviour
 
         pendingEnemy = encounter;
 
-        // 前の戦闘のメッセージと入力待ちを準備画面に持ち越さない
+        // 前の戦闘のメッセージと入力待ちを準備画面に持ち越さない。
         if (DialogTextManager.instance != null)
         {
             DialogTextManager.instance.Clear();
@@ -97,7 +97,7 @@ public sealed class BossRushBattleController : MonoBehaviour
     {
         foreach (ClassOption option in classOptions)
         {
-            // 登録されていない職業データの候補は返さない
+            // 未登録の職業データの候補は返さない。
             if (option != null &&
                 option.Player != null &&
                 option.Player == player)
@@ -115,8 +115,8 @@ public sealed class BossRushBattleController : MonoBehaviour
         IReadOnlyList<SkillData> freeSkills,
         out string error)
     {
-        // 戦闘中かどうかは、下の ValidateLoadout で確認する。
-        // 戦闘中は対戦相手（pendingEnemy）が空なので、先にこちらで止まる
+        // 戦闘中の判定は ValidateLoadout で行う。
+        // 戦闘中は対戦相手（pendingEnemy）が空のため、先にここで停止する。
         if (pendingEnemy == null)
         {
             error = "準備画面から戦闘を開始してください。";
@@ -124,7 +124,7 @@ public sealed class BossRushBattleController : MonoBehaviour
             return false;
         }
 
-        // 敵のPrefabに設定漏れがあるときは職業変更回数を消費しない
+        // 敵Prefabに設定漏れがある場合は、職業変更回数を消費しない。
         if (pendingEnemy.prefab == null ||
             !pendingEnemy.prefab.TryGetComponent(
                 out EnemyManager enemyPrefab))
@@ -183,7 +183,7 @@ public sealed class BossRushBattleController : MonoBehaviour
             return;
         }
 
-        // 終了通知から次の準備画面を開けるよう、先に戦闘中の状態を解除する
+        // 終了通知から次の準備画面を開けるよう、先に戦闘中の状態を解除する。
         run.FinishBattle();
 
         SoundManager.instance.StopBGM();

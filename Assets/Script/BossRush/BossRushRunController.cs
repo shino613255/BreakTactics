@@ -121,7 +121,7 @@ public sealed class BossRushRunController : MonoBehaviour
         {
             int index = Random.Range(0, available.Count);
             selected[i] = available[index];
-            // 同じ敵が今回の挑戦で再び選ばれないよう、抽選済みの候補を外す
+            // 今回の挑戦で同じ敵が再選出されないよう、抽選済みの候補を除外する。
             available.RemoveAt(index);
         }
 
@@ -131,7 +131,7 @@ public sealed class BossRushRunController : MonoBehaviour
 
     private void ShowPreparation()
     {
-        // 勝利済みの敵を飛ばし、まだ戦っていない先頭の敵を選ぶ
+        // 勝利済みの敵を除き、未対戦の先頭の敵を選ぶ。
         EnemyData opponent = opponents[Victories];
         encounterPreview.text = $"第 {CurrentBattleNumber} / {BattleCount} 戦\n対戦相手  {opponent.enemyName}";
         phase = Phase.Preparing;
@@ -151,7 +151,7 @@ public sealed class BossRushRunController : MonoBehaviour
 
     private void OnBattleResolved(BattleResult result)
     {
-        // 戦闘終了後に同じ通知が来ても、勝利数を二重に数えない
+        // 戦闘終了後の重複通知で勝利数を二重に数えない。
         if (phase != Phase.Fighting)
         {
             return;
@@ -203,7 +203,7 @@ public sealed class BossRushRunController : MonoBehaviour
 
         phase = Phase.Reloading;
         retryButton.interactable = false;
-        // シーンを読み直し、対戦相手の抽選と編成を最初からやり直す
+        // シーンを再読み込みし、対戦相手の抽選と編成を初期化する。
         SceneManager.LoadSceneAsync(sceneIndex, LoadSceneMode.Single);
     }
 }

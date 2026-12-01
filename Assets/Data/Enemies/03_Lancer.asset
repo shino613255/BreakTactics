@@ -12,21 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d36da0d7caa2ec4ebf0fe0a29640db7, type: 3}
   m_Name: 03_Lancer
   m_EditorClassIdentifier: 
-  enemyName: "\u30E9\u30F3\u30B9"
+  enemyName: "\u69CD\u58EB"
   prefab: {fileID: 4235716888136053994, guid: 1427bf331c3cc0a4689a705e2db93b40, type: 3}
-  maxHp: 2500
-  maxMp: 250
-  at: 26
+  maxHp: 1925
+  maxMp: 500
+  at: 44
   mag: 28
-  def: 30
-  mdef: 15
-  evasionRate: 0.05
+  def: 18
+  mdef: 4
+  evasionRate: 0.15
   damageEffect: {fileID: 9097266074469352976, guid: b8bcaa88d4434f14baaf382faae2fb02, type: 3}
   skillList:
   - {fileID: 11400000, guid: ac2831d73e739cc469bb5357b5dd1e4f, type: 2}
   - {fileID: 11400000, guid: f9bb1f4baaf8ba0459b462a289a95a32, type: 2}
   AnnouncementSkillName: {fileID: 11400000, guid: ac2831d73e739cc469bb5357b5dd1e4f, type: 2}
+  announcementStyle: 1
+  burnDamageRate: 0.03
   partDamageMultipliers: []
-  enemyType: 1
   role: 0
   Battlebgm: {fileID: 8300000, guid: c1f0e4503f988c84fb80241908616978, type: 3}

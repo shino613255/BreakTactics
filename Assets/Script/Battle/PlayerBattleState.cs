@@ -12,7 +12,7 @@ public sealed class PlayerBattleState
     private readonly HashSet<PartType> learnedTechniques = new HashSet<PartType>();
     private int playerTurn;
     private int aimGrantedTurn;
-    // 補助スキルの数値はスキルデータから受け取り、効果が続く間ここに持っておく
+    // 補助スキル由来の効果量。付与時にスキルデータから受け取る。
     private float aimAccuracyBonus;
     private float aimPartDamageMultiplier = 1f;
     private float empoweredAttackMultiplier = 1f;
@@ -50,10 +50,11 @@ public sealed class PlayerBattleState
         frenzyDamageMultiplier = 1f;
     }
 
-    public bool LearnTechnique(PlayerRole role, BodyPart part)
+    // 戦技を習得するのは戦士のみ（WarriorClassAction から呼び出す）。
+    public bool LearnTechnique(BodyPart part)
     {
-        // 左右の手は同じ戦技なので、破壊した部位の種類で重複を防ぐ
-        return role == PlayerRole.Warrior && part != null && part.IsBroken && part.partType != PartType.Belly &&
+        // 左右の手は同一の戦技として扱い、部位の種類で重複を防ぐ。
+        return part != null && part.IsBroken && part.partType != PartType.Belly &&
             learnedTechniques.Add(part.partType);
     }
 
@@ -71,7 +72,7 @@ public sealed class PlayerBattleState
 
     public void EndPlayerTurn()
     {
-        // 使用したターンの追加行動にも使えるよう、狙いは次のプレイヤーターン終了まで残す
+        // 使用したターンの追加行動でも有効にするため、狙いは次のプレイヤーターン終了まで保持する。
         if (IsAiming && playerTurn > aimGrantedTurn)
         {
             IsAiming = false;
@@ -87,7 +88,7 @@ public sealed class PlayerBattleState
         }
     }
 
-    // 堅守と守りの一閃が重なったときは、強い方の軽減率を使う
+    // 堅守と守りの一閃が重なった場合は、軽減率の高い方を適用する。
     public void GrantGuard(float reduction) => GuardReduction = Mathf.Max(GuardReduction, reduction);
 
     public void GrantAim(float accuracyBonus, float partDamageMultiplier)
@@ -98,15 +99,15 @@ public sealed class PlayerBattleState
         aimPartDamageMultiplier = partDamageMultiplier;
     }
 
-    // 次の物理攻撃 count 回のダメージを multiplier 倍にする。使い直した場合は回数を加算せず上書きする
+    // 次の物理攻撃 count 回のダメージを multiplier 倍にする。再使用時は回数を加算せず上書きする。
     public void GrantEmpoweredAttacks(int count, float multiplier)
     {
         EmpoweredAttacks = count;
         empoweredAttackMultiplier = multiplier;
     }
 
-    // turns は使ったターンを含むターン数。敵の行動が終わるたびに1減らす
-    // 効果中に使い直した場合は、残りターンを加算せず turns に戻す
+    // turns は使用したターンを含むターン数。敵の行動終了ごとに1減らす。
+    // 効果中の再使用時は、残りターンを加算せず turns に戻す。
     public void GrantFrenzy(int turns, float damageMultiplier)
     {
         FrenzyTurnsLeft = turns;
@@ -136,7 +137,7 @@ public sealed class PlayerBattleState
             GrantGuard(GuardSlashReduction);
         }
 
-        // 狂化は物理・魔法を問わず、通常攻撃とスキル攻撃のダメージに狂化の倍率をかける
+        // 狂化の倍率は物理・魔法を問わず、通常攻撃とスキル攻撃に適用する。
         if (IsFrenzied)
         {
             multiplier *= frenzyDamageMultiplier;
@@ -148,7 +149,7 @@ public sealed class PlayerBattleState
     public int ReduceDirectDamage(int damage)
     {
         float multiplier = (HasDefensiveStance ? DefensiveStanceDamageMultiplier : 1f) * (1f - GuardReduction);
-        // 狂化中は敵からの直接ダメージにも狂化の倍率をかける。毒・反射・自傷はこの処理を通らないので対象外
+        // 狂化中は敵からの直接ダメージにも倍率を適用する。毒・反射・自傷は対象外。
         if (IsFrenzied)
         {
             multiplier *= frenzyDamageMultiplier;

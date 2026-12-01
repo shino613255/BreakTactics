@@ -41,7 +41,7 @@ public class EnemyUIManager : MonoBehaviour
         if (effectIconContainer == null || effectIconPrefab == null)
             return;
 
-        // 状態異常・バフの変化を反映するため、既存アイコンを作り直す
+        // 状態異常・バフの変化を反映するため、既存アイコンを再生成する。
         for (int i = effectIconContainer.childCount - 1; i >= 0; i--)
         {
             Destroy(effectIconContainer.GetChild(i).gameObject);

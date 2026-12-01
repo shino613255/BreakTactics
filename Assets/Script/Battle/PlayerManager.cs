@@ -14,6 +14,12 @@ public class PlayerManager : UnitBase
 
     public PlayerRole Role => Data != null ? Data.role : PlayerRole.Mage;
 
+    // 職業ごとの固有処理（戦士の戦技習得など）。
+    public IPlayerClassAction ClassAction => PlayerClassActions.Get(Role);
+
+    // 部位の新規破壊時の職業ごとの処理。戦技などを得た場合は true を返す。
+    public bool OnPartBroken(BodyPart part) => ClassAction != null && ClassAction.OnPartBroken(this, part);
+
     public PlayerBattleState BattleEffects { get; } = new PlayerBattleState();
 
     public IReadOnlyList<SkillData> Skills => currentSkills;
@@ -37,7 +43,7 @@ public class PlayerManager : UnitBase
         {
             cooldowns = gameObject.AddComponent<SkillCooldowns>();
         }
-        // 同じプレイヤーを次の戦闘でも使うため、前戦のクールダウンを持ち越さない
+        // 次の戦闘へクールダウンを持ち越さない。
         cooldowns.Clear();
 
         if (data == null)

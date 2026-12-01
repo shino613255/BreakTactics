@@ -36,9 +36,17 @@ public class EnemyData : ScriptableObject
     
     public List<SkillData> skillList = new();       
 
-    // 予告対象は参照で照合するため、skillListにも同じスキルアセットを登録する
+    // 予告対象は参照で照合するため、skillList にも同じスキルアセットを登録する。
     [Header("攻撃予告")]
     public SkillData AnnouncementSkillName;
+
+    [Tooltip("攻撃予告の出し方。役割が Attacker と Tank の敵で使う（Caster・Brute は役割の処理で1回構える）")]
+    public AnnouncementStyle announcementStyle = AnnouncementStyle.SameTurn;
+
+    [Header("燃焼")]
+    [Tooltip("燃焼中に毎ターン受けるダメージ（最大HPに対する割合）")]
+    [Range(0f, 1f)]
+    public float burnDamageRate = 0.05f;
 
     [Header("部位別ダメージ倍率")]
     public List<PartDamageMultiplier> partDamageMultipliers = new();
@@ -63,11 +71,23 @@ public class EnemyData : ScriptableObject
         return 1f;
     }
 
-    [Header("敵の種類（強さランク）")]
-    public EnemyType enemyType = EnemyType.Normal;  
-
     [Header("敵の役割（戦い方のタイプ）")]
     public EnemyRole role = EnemyRole.Attacker;
+
+    // 予告したターンに発動する Attacker（予告後に手を破壊すると中断できる）。
+    public bool UsesSameTurnAnnouncement => role == EnemyRole.Attacker &&
+        announcementStyle == AnnouncementStyle.SameTurn && AnnouncementSkillName != null;
+
+    // 1回構えてから発動する Attacker。
+    public bool UsesChargeOnceAnnouncement => role == EnemyRole.Attacker &&
+        announcementStyle == AnnouncementStyle.ChargeOnce && AnnouncementSkillName != null;
+
+    // HP減少で重撃を解禁し、毒・回復などの専用行動も使う Tank。
+    public bool UsesHeavyAttackTactics => role == EnemyRole.Tank &&
+        announcementStyle == AnnouncementStyle.HeavyAttack;
+
+    // Caster と Brute は、予告する技を1回構えてから発動する。
+    public bool UsesRoleCharge => role == EnemyRole.Caster || role == EnemyRole.Brute;
 
     [Header("BGM")]
     public AudioClip Battlebgm;
