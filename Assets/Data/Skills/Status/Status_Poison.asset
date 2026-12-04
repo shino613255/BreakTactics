@@ -15,5 +15,5 @@ MonoBehaviour:
   type: 3
   durationTurns: 3
   tickHpRate: 0.05
-  tickDamageFlat: 1
+  tickDamageFlat: 0
   statDownRate: 0

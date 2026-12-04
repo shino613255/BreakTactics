@@ -17,9 +17,9 @@ MonoBehaviour:
   maxHp: 4200
   maxMp: 900
   at: 16
-  mag: 32
+  mag: 48
   def: 15
-  mdef: 115
+  mdef: 172
   evasionRate: 0
   damageEffect: {fileID: 0}
   skillList:

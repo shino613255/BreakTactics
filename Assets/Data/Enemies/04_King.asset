@@ -18,8 +18,8 @@ MonoBehaviour:
   maxMp: 1000
   at: 33
   mag: 17
-  def: 75
-  mdef: 55
+  def: 55
+  mdef: 35
   evasionRate: 0
   damageEffect: {fileID: 9097266074469352976, guid: b8bcaa88d4434f14baaf382faae2fb02, type: 3}
   skillList:

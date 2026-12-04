@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 16
   skillName: "\u9B54\u529B\u5FB4\u53CE"
-  description: "\u5358\u4F53\u9B54\u6CD5P70\u3002\u547D\u4E2D\u6642\u306B\u5BFE\u8C61MP\u3092\u6700\u592710\u5931\u308F\u305B\u308B\u3002\u5438\u53CE\u3057\u306A\u3044\u3002\u9854\u7834\u58CA\u3067\u5C01\u5370\u3002"
+  description: "\u5358\u4F53\u9B54\u6CD5P90\u3002\u547D\u4E2D\u6642\u306B\u5BFE\u8C61MP\u3092\u6700\u592710\u5931\u308F\u305B\u308B\u3002\u5438\u53CE\u3057\u306A\u3044\u3002\u9854\u7834\u58CA\u3067\u5C01\u5370\u3002"
   mpCost: 6
   cooldown: 3
   skillType: 1
@@ -22,7 +22,7 @@ MonoBehaviour:
   effectDuration: 1.5
   effectOffset: {x: 0, y: 0}
   power: 70
-  multiplier: 1
+  healmultiplier: 1
   accuracy: 1
   canCrit: 1
   critBonus: 0
@@ -36,3 +36,4 @@ MonoBehaviour:
   applyChance: 0
   mpDrain: 10
   selfEffects: []
+  se: {fileID: 0}
