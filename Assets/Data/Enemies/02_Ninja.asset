@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: "\u5FCD\u8005"
   prefab: {fileID: 4235716888136053994, guid: 0d1c3bdec8f2bc24688809d89983ab43, type: 3}
-  maxHp: 1756
+  maxHp: 1760
   maxMp: 800
   at: 42
   mag: 22

@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: "\u683C\u95D8\u5BB6"
   prefab: {fileID: 727954652393956613, guid: 364d3ddcce953fd4cb55198086f4d428, type: 3}
-  maxHp: 2625
+  maxHp: 2620
   maxMp: 550
-  at: 58
+  at: 69
   mag: 0
-  def: 8
-  mdef: 8
+  def: 16
+  mdef: 7
   evasionRate: 0
   damageEffect: {fileID: 0}
   skillList:
