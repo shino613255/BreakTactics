@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd17adfced4963a4dab41014bc074f56, type: 3}
   m_Name: King_KingsHeavyAttack
   m_EditorClassIdentifier: 
+  id: 0
   skillName: "\u738B\u306E\u91CD\u6483"
   description: 
-  icon: {fileID: 0}
   mpCost: 5
   cooldown: 3
   skillType: 0
@@ -22,11 +22,10 @@ MonoBehaviour:
   effectDuration: 1.5
   effectOffset: {x: 0, y: 0}
   power: 300
-  multiplier: 2
+  healmultiplier: 1
   accuracy: 1
   canCrit: 1
   critBonus: 0.05
-  element: 0
   targetType: 0
   canTargetPart: 0
   mainDamageRate: 1
@@ -35,3 +34,6 @@ MonoBehaviour:
   buff: {fileID: 0}
   debuff: {fileID: 0}
   applyChance: 0
+  mpDrain: 0
+  selfEffects: []
+  se: {fileID: 8300000, guid: 945db63aa2590be4889afb916cb6ac8b, type: 3}

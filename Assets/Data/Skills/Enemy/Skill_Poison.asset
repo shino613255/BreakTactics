@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd17adfced4963a4dab41014bc074f56, type: 3}
   m_Name: Skill_Poison
   m_EditorClassIdentifier: 
+  id: 0
   skillName: "\u30DD\u30A4\u30BA\u30F3"
   description: 
-  icon: {fileID: 0}
   mpCost: 0
   cooldown: 4
   skillType: 4
@@ -22,11 +22,10 @@ MonoBehaviour:
   effectDuration: 1.5
   effectOffset: {x: 0, y: 0}
   power: 0
-  multiplier: 1
+  healmultiplier: 1
   accuracy: 1
   canCrit: 1
   critBonus: 0
-  element: 0
   targetType: 0
   canTargetPart: 1
   mainDamageRate: 1
@@ -35,4 +34,6 @@ MonoBehaviour:
   buff: {fileID: 0}
   debuff: {fileID: 0}
   applyChance: 1
-  overrideDurationTurns: 0
+  mpDrain: 0
+  selfEffects: []
+  se: {fileID: 8300000, guid: 58ca9ea97b57c364c96da583fc209c97, type: 3}

@@ -40,4 +40,4 @@ MonoBehaviour:
     rate: 0
     multiplier: 2
     count: 2
-  se: {fileID: 0}
+  se: {fileID: 8300000, guid: f5c53465fa9f17e43973a7ab0bf952f4, type: 3}

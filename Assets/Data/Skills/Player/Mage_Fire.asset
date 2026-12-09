@@ -36,4 +36,4 @@ MonoBehaviour:
   applyChance: 0.1
   mpDrain: 0
   selfEffects: []
-  se: {fileID: 0}
+  se: {fileID: 8300000, guid: f9f3c23e102a76744b43dbd9f2d89676, type: 3}

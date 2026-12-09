@@ -5,15 +5,16 @@ MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd17adfced4963a4dab41014bc074f56, type: 3}
   m_Name: Skill_Counter
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
+  id: 0
   skillName: "\u30AB\u30A6\u30F3\u30BF\u30FC"
-  description:
-  icon: {fileID: 0}
+  description: 
   mpCost: 5
   cooldown: 3
   skillType: 6
@@ -21,11 +22,10 @@ MonoBehaviour:
   effectDuration: 1
   effectOffset: {x: 0, y: 0}
   power: 0
-  multiplier: 1
+  healmultiplier: 1
   accuracy: 1
   canCrit: 0
   critBonus: 0
-  element: 0
   targetType: 2
   canTargetPart: 0
   mainDamageRate: 1
@@ -34,3 +34,6 @@ MonoBehaviour:
   buff: {fileID: 0}
   debuff: {fileID: 0}
   applyChance: 0
+  mpDrain: 0
+  selfEffects: []
+  se: {fileID: 8300000, guid: 365cb81dc38435c4b897d8799007b3fa, type: 3}

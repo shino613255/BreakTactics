@@ -3238,7 +3238,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MP 30   CD 3"
+  m_text: MP 30   CD 3
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -4810,7 +4810,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MP 0   CD 2"
+  m_text: MP 0   CD 2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -5254,7 +5254,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MP 3   CD 1"
+  m_text: MP 3   CD 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -7311,7 +7311,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MP 8   CD 3"
+  m_text: MP 8   CD 3
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -7503,7 +7503,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MP 14   CD 3"
+  m_text: MP 14   CD 3
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -7639,7 +7639,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "HP 1000   MP 200"
+  m_text: HP 1000   MP 200
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -10147,7 +10147,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "HP 1500   MP 120"
+  m_text: HP 1500   MP 120
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -13458,7 +13458,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MP 6   CD 4"
+  m_text: MP 6   CD 4
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -16716,7 +16716,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "HP 800   MP 300"
+  m_text: HP 800   MP 300
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -16931,7 +16931,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MP 10   CD 2"
+  m_text: MP 10   CD 2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
@@ -17383,7 +17383,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MP 12   CD 1"
+  m_text: MP 12   CD 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 358f0937611343245a5a3072c24c66bd, type: 2}
   m_sharedMaterial: {fileID: -52598304439624426, guid: 358f0937611343245a5a3072c24c66bd, type: 2}

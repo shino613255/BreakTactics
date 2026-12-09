@@ -22,7 +22,7 @@ MonoBehaviour:
   effectDuration: 1.5
   effectOffset: {x: 0, y: 0}
   power: 140
-  multiplier: 1
+  healmultiplier: 1
   accuracy: 1
   canCrit: 1
   critBonus: 0
@@ -34,3 +34,6 @@ MonoBehaviour:
   buff: {fileID: 0}
   debuff: {fileID: 0}
   applyChance: 0
+  mpDrain: 0
+  selfEffects: []
+  se: {fileID: 8300000, guid: 111df132b727eab4db6465395c05ef84, type: 3}
